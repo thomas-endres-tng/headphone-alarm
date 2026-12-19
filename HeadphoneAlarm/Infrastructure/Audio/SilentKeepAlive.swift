@@ -8,6 +8,7 @@ final class SilentKeepAlive: KeepAliveControlling {
     private let session: AudioSessionController
     private var player: AVAudioPlayer?
     private var interruptionObserver: NSObjectProtocol?
+    private var resetObserver: NSObjectProtocol?
     private var wantsActive = false
 
     init(session: AudioSessionController) {
@@ -18,8 +19,19 @@ final class SilentKeepAlive: KeepAliveControlling {
             let ended = (note.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt)
                 .flatMap(AVAudioSession.InterruptionType.init) == .ended
             MainActor.assumeIsolated {
+                Log.event(.audio, "keep-alive interruption \(ended ? "ended" : "began")")
                 // After a phone call etc. the session must be re-activated to stay alive.
-                if ended, let self, self.wantsActive { self.start() }
+                if ended, let self, self.wantsActive { self.start(reactivate: true) }
+            }
+        }
+        resetObserver = NotificationCenter.default.addObserver(
+            forName: AVAudioSession.mediaServicesWereResetNotification, object: nil, queue: .main
+        ) { [weak self] _ in
+            MainActor.assumeIsolated {
+                Log.event(.audio, "media services reset → rebuild keep-alive")
+                guard let self else { return }
+                self.player = nil
+                if self.wantsActive { self.start(reactivate: true) }
             }
         }
     }
@@ -33,12 +45,14 @@ final class SilentKeepAlive: KeepAliveControlling {
             session.deactivate()
             return true
         }
-        return start()
+        let started = start()
+        Log.event(.audio, "keep-alive \(started ? "active" : "FAILED")")
+        return started
     }
 
     @discardableResult
-    private func start() -> Bool {
-        guard session.activate(.idle) else { return false }
+    private func start(reactivate: Bool = false) -> Bool {
+        guard reactivate ? session.reactivate() : session.activate(.idle) else { return false }
         if player == nil {
             guard let url = Bundle.main.url(forResource: "silence", withExtension: "caf"),
                   let silent = try? AVAudioPlayer(contentsOf: url) else { return false }

@@ -39,11 +39,13 @@ public final class AlarmListModel {
     }
 
     @ObservationIgnored private let store: AlarmStore
+    @ObservationIgnored private let timers: TimerStore?
     @ObservationIgnored private let summary: RepeatSummary
     @ObservationIgnored private let timeFormatter: AlarmTimeFormatter
 
-    public init(store: AlarmStore, summary: RepeatSummary, timeFormatter: AlarmTimeFormatter) {
+    public init(store: AlarmStore, timers: TimerStore? = nil, summary: RepeatSummary, timeFormatter: AlarmTimeFormatter) {
         self.store = store
+        self.timers = timers
         self.summary = summary
         self.timeFormatter = timeFormatter
     }
@@ -66,6 +68,16 @@ public final class AlarmListModel {
     public var showsPermissionBanner: Bool { store.authorization == .denied }
 
     public var showsKeepAliveWarning: Bool { !store.isKeepAliveHealthy }
+
+    /// Scheduling failures other than missing permission (which has its own banner).
+    public var schedulingErrorMessage: String? {
+        let error = [store.lastError, timers?.lastError].compactMap { $0 }.first { $0 != .notAuthorized }
+        switch error {
+        case .limitReached: return "iOS refused to schedule more alarms and timers (system limit reached)."
+        case .failed(let reason): return "iOS could not schedule the alarm: \(reason)"
+        case .notAuthorized, nil: return nil
+        }
+    }
 
     public func setEnabled(_ id: UUID, _ isEnabled: Bool) async {
         await store.setEnabled(id, isEnabled)

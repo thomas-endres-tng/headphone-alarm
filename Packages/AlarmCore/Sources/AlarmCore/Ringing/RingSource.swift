@@ -32,8 +32,9 @@ public protocol RingSource: AnyObject {
     func ringInfo(for id: UUID) -> RingInfo?
     /// The occurrence ended with Stop (or auto-stop / Do Nothing).
     func finished(_ id: UUID)
-    /// Snooze (alarm) or Repeat (timer) was chosen.
-    func snoozed(_ id: UUID)
+    /// Snooze (alarm) or Repeat (timer) was chosen. With `needsReschedule` the system alarm was
+    /// handed off, so the source must schedule the next ring with the system itself.
+    func snoozed(_ id: UUID, needsReschedule: Bool)
 }
 
 /// Something with upcoming due dates, watched by the safety-net `DueAlarmWatcher`.

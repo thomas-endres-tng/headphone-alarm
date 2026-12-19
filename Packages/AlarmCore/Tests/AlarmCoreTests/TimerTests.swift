@@ -173,7 +173,7 @@ struct TimerRingingTests {
         let id = await runningTimer(world)
         world.scheduler.emit([id: .alerting])
         #expect(world.player.played.isEmpty)
-        #expect(world.vibrator.isVibrating)
+        #expect(world.ring.state.ringing?.systemAlertActive == true)
     }
 
     @Test("Timer ends with Do Nothing: silent and removed")
@@ -204,26 +204,69 @@ struct TimerRingingTests {
         #expect(world.player.played.first?.output == Outputs.jbl)
     }
 
-    @Test("Repeat restarts the full duration")
+    @Test("Repeat after hand-off restarts the full duration and reschedules with the system")
     func repeatTimer() async {
         let world = World(route: Outputs.route(Outputs.airPods))
         let id = await runningTimer(world)
         world.now.value += 300
         world.scheduler.emit([id: .alerting])
-        world.ring.snooze()
+        world.scheduler.emit([:])
+        #expect(world.notifier.shown?.secondaryAction == "Repeat")
+        world.notifier.tap(.secondary)
+        await world.timers.pendingWork?.value
         #expect(!world.player.isPlaying)
-        #expect(world.scheduler.calls.contains("snooze \(id)"))
+        #expect(world.scheduler.calls.filter { $0 == "scheduleTimer \(id) 300" }.count == 2)
         #expect(world.timers.timers[0].remaining(at: world.now.value) == 300)
     }
 
-    @Test("Stop from Lock Screen removes the timer")
+    @Test("Repeat on the iOS timer screen lets AlarmKit count down itself")
+    func repeatViaSystem() async {
+        let world = World(route: .speaker)
+        let id = await runningTimer(world)
+        world.now.value += 300
+        world.scheduler.emit([id: .alerting])
+        world.scheduler.emit([id: .countdown])
+        await world.timers.pendingWork?.value
+        #expect(world.scheduler.calls.filter { $0.hasPrefix("scheduleTimer") }.count == 1)
+        #expect(world.timers.timers[0].remaining(at: world.now.value) == 300)
+    }
+
+    @Test("Stop from the Lock Screen notification removes the timer")
     func stop() async {
         let world = World(route: Outputs.route(Outputs.airPods))
         let id = await runningTimer(world)
         world.scheduler.emit([id: .alerting])
         world.scheduler.emit([:])
+        world.notifier.tap(.stop)
         #expect(!world.player.isPlaying)
         #expect(world.timers.timers.isEmpty)
+    }
+
+    @Test("Resuming a paused timer is not mistaken for Repeat")
+    func timerResumeNotRepeat() async {
+        let world = World()
+        await world.timers.start(duration: 120, label: "", sound: .none)
+        let id = world.timers.timers[0].id
+        world.timers.pause(id)
+        world.scheduler.emit([id: .paused])
+        world.now.value += 30
+        world.timers.resume(id)
+        world.scheduler.emit([id: .countdown])
+        #expect(world.timers.timers[0].remaining(at: world.now.value) == 120)
+    }
+
+    @Test("Cancel button cancels the most recently started timer")
+    func cancelLatest() async {
+        let world = World()
+        let model = TimersModel(store: world.timers, previewer: world.previewer)
+        #expect(!model.canCancel)
+        await world.timers.start(duration: 300, label: "", sound: .none)
+        await world.timers.start(duration: 180, label: "", sound: .none)
+        let latest = world.timers.timers[1].id
+        #expect(model.canCancel)
+        model.cancelLatest()
+        #expect(world.timers.timers.map(\.duration) == [300])
+        #expect(world.scheduler.calls.last == "cancelTimer \(latest)")
     }
 
     @Test("Watcher sees running timers and alarms together")

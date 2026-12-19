@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		00F9644065489511ED6F4FC4 /* AlarmVolume.swift in Sources */ = {isa = PBXBuildFile; fileRef = 540C49E2FDFA364F72193876 /* AlarmVolume.swift */; };
 		011694961FA837F370A28933 /* KeepAliveCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = B355085642FCBA1A2750EBA1 /* KeepAliveCoordinator.swift */; };
 		01AB5BEFDA6CC6D647C59756 /* SettingsModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D77FCEF9619CD38D8AC3EAF /* SettingsModel.swift */; };
 		04054980BEA3DF80D0929409 /* RoundClockButtonStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 598CD94D33C96B0F1B8906AB /* RoundClockButtonStyle.swift */; };
@@ -40,10 +41,15 @@
 		6EE243D260251B39C3CD9496 /* AlarmIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 516A5DD54F2B2353199FCA1B /* AlarmIntents.swift */; };
 		74433182D8BBD9DB9F2E20E4 /* AlarmSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = E243ADA9B50B9496D0BF1562 /* AlarmSettings.swift */; };
 		7604FEDD78CA1BFAA55F84EB /* ClockTabsUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D79465035FF68C0F516C40E /* ClockTabsUITests.swift */; };
+		82DEC3B373F42808D6A51E44 /* RingNotifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42737EC4CB6FC47F4EE09DC5 /* RingNotifier.swift */; };
+		82F5FC80DCDF110B552D45C3 /* SessionOutputVolume.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A3EC2DAB3923F633EF8F85A /* SessionOutputVolume.swift */; };
 		843B3226D3BF8BE85AFA13C1 /* NavigationModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2088AFADE10224BE88484572 /* NavigationModel.swift */; };
 		8B77956D15C978F12C6286A7 /* AudioSessionController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB9AE7C59C8BAD6591A84F25 /* AudioSessionController.swift */; };
 		8C6717AFEB34A37FEE0827F1 /* RingOutcomePolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = C697F2E526BCBE1FAD53BC5D /* RingOutcomePolicy.swift */; };
+		8E43EA179746D4DE0FC44303 /* Log.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D9928458C246883FA72648D /* Log.swift */; };
 		99D81E8AA37A2F0A593655B4 /* CountdownTimer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04872CB90A71C072F19E3BBD /* CountdownTimer.swift */; };
+		9A776501E68D12C9FBCF3062 /* SystemVolumeWorkaround.swift in Sources */ = {isa = PBXBuildFile; fileRef = 417BDB4F26118E7F7E06974B /* SystemVolumeWorkaround.swift */; };
+		9DEB8F5F39191521B7AD6961 /* DiagnosticsModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65E6B4F6638AF93A8677CC5D /* DiagnosticsModel.swift */; };
 		A10DCD3162C1168D8E3EA133 /* SystemAlarmTransitions.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4116840A436DD2D1A0F4394 /* SystemAlarmTransitions.swift */; };
 		AA4BED3F97CC741DF2BE6D52 /* chimes.caf in Resources */ = {isa = PBXBuildFile; fileRef = BFD25267FDAAA1D4691617C3 /* chimes.caf */; };
 		BAC186C98611B1290D2A3ED3 /* TimersModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7AFE5C2D5393A2BE144F976 /* TimersModel.swift */; };
@@ -124,6 +130,7 @@
 		097FDDA4A2D220EED55752EF /* AVAudioRouteProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AVAudioRouteProvider.swift; sourceTree = "<group>"; };
 		0B7B92C06F327B221AF4646A /* AudioOutput.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioOutput.swift; sourceTree = "<group>"; };
 		0DA2E97FC2937AFEF852A118 /* SettingsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsStore.swift; sourceTree = "<group>"; };
+		1A3EC2DAB3923F633EF8F85A /* SessionOutputVolume.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionOutputVolume.swift; sourceTree = "<group>"; };
 		1E69DF667B729970E54702C0 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		2088AFADE10224BE88484572 /* NavigationModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationModel.swift; sourceTree = "<group>"; };
 		2A8C11F85131814F340D188C /* TimersView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimersView.swift; sourceTree = "<group>"; };
@@ -133,11 +140,14 @@
 		3CBD3FFD5A9BBA81E35EE831 /* HeadphoneAlarmMetadata.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeadphoneAlarmMetadata.swift; sourceTree = "<group>"; };
 		3CE021DC70678C1A9DD4EE00 /* AlarmEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlarmEditorView.swift; sourceTree = "<group>"; };
 		3DA4890E85A96AA4D33C3FFB /* RepeatSummary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RepeatSummary.swift; sourceTree = "<group>"; };
+		417BDB4F26118E7F7E06974B /* SystemVolumeWorkaround.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemVolumeWorkaround.swift; sourceTree = "<group>"; };
+		42737EC4CB6FC47F4EE09DC5 /* RingNotifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RingNotifier.swift; sourceTree = "<group>"; };
 		4AE36DA64C9F30AB6FCDD2CD /* Ports.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Ports.swift; sourceTree = "<group>"; };
 		4C13523A3CBA4FDA1FA11733 /* silence.caf */ = {isa = PBXFileReference; path = silence.caf; sourceTree = "<group>"; };
 		4C3CF3977FDD32FA9E5EE039 /* RingMachine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RingMachine.swift; sourceTree = "<group>"; };
 		5006FA21607EF442E63F6F8C /* DueAlarmWatcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DueAlarmWatcher.swift; sourceTree = "<group>"; };
 		516A5DD54F2B2353199FCA1B /* AlarmIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlarmIntents.swift; sourceTree = "<group>"; };
+		540C49E2FDFA364F72193876 /* AlarmVolume.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlarmVolume.swift; sourceTree = "<group>"; };
 		57EF9E34196BC8F250704222 /* RingingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RingingView.swift; sourceTree = "<group>"; };
 		582BAA372760FD9E9E3DB880 /* classic.caf */ = {isa = PBXFileReference; path = classic.caf; sourceTree = "<group>"; };
 		598CD94D33C96B0F1B8906AB /* RoundClockButtonStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoundClockButtonStyle.swift; sourceTree = "<group>"; };
@@ -145,12 +155,14 @@
 		5AE4E93BD70E3D3D9A9F670B /* harp.caf */ = {isa = PBXFileReference; path = harp.caf; sourceTree = "<group>"; };
 		61A6F81AF2D714A5BCDDF740 /* sunrise.caf */ = {isa = PBXFileReference; path = sunrise.caf; sourceTree = "<group>"; };
 		6200A7C3ACF38B9ED33E483F /* HeadphoneAlarm.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = HeadphoneAlarm.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		65E6B4F6638AF93A8677CC5D /* DiagnosticsModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiagnosticsModel.swift; sourceTree = "<group>"; };
 		6ACD6C7F1F4FDB5B7A80CC65 /* CompositionRoot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompositionRoot.swift; sourceTree = "<group>"; };
 		75923D02177EE565C0DA4F72 /* RingSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RingSource.swift; sourceTree = "<group>"; };
 		79E79DC2BB08ADF59BC03A78 /* RingController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RingController.swift; sourceTree = "<group>"; };
 		8120516A44F9A6623D611465 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
 		89F9D85DAA30E8C535DFDB8E /* AlarmLiveActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlarmLiveActivity.swift; sourceTree = "<group>"; };
 		8C5A1D61B7A2E43CB417509E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		8D9928458C246883FA72648D /* Log.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Log.swift; sourceTree = "<group>"; };
 		913F471178FBD5733424B022 /* NextOccurrence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NextOccurrence.swift; sourceTree = "<group>"; };
 		934788479C947AE67F626163 /* StopwatchModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StopwatchModel.swift; sourceTree = "<group>"; };
 		9D77FCEF9619CD38D8AC3EAF /* SettingsModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsModel.swift; sourceTree = "<group>"; };
@@ -211,6 +223,7 @@
 			children = (
 				C7728CD11CF7627BC9B953B5 /* Alarm.swift */,
 				E243ADA9B50B9496D0BF1562 /* AlarmSettings.swift */,
+				540C49E2FDFA364F72193876 /* AlarmVolume.swift */,
 				0B7B92C06F327B221AF4646A /* AudioOutput.swift */,
 				04872CB90A71C072F19E3BBD /* CountdownTimer.swift */,
 				913F471178FBD5733424B022 /* NextOccurrence.swift */,
@@ -260,6 +273,14 @@
 				A4116840A436DD2D1A0F4394 /* SystemAlarmTransitions.swift */,
 			);
 			path = Ringing;
+			sourceTree = "<group>";
+		};
+		291FD01B10D93EE0CCDCD52A /* Notifications */ = {
+			isa = PBXGroup;
+			children = (
+				42737EC4CB6FC47F4EE09DC5 /* RingNotifier.swift */,
+			);
+			path = Notifications;
 			sourceTree = "<group>";
 		};
 		2ABE9256239257110B577707 /* AlarmKit */ = {
@@ -395,6 +416,7 @@
 				DA605BFE900A3AF4284D9AA1 /* AlarmEditorModel.swift */,
 				C8C2C3EF2D84F389F0F1BDAC /* AlarmListModel.swift */,
 				C5127ED3EE5F4F9347A3E87E /* AlarmStore.swift */,
+				65E6B4F6638AF93A8677CC5D /* DiagnosticsModel.swift */,
 				5006FA21607EF442E63F6F8C /* DueAlarmWatcher.swift */,
 				B355085642FCBA1A2750EBA1 /* KeepAliveCoordinator.swift */,
 				2088AFADE10224BE88484572 /* NavigationModel.swift */,
@@ -416,11 +438,21 @@
 			path = AlarmCore;
 			sourceTree = "<group>";
 		};
+		BCB45D11F5FC1A5A5BCE9EF0 /* Diagnostics */ = {
+			isa = PBXGroup;
+			children = (
+				8D9928458C246883FA72648D /* Log.swift */,
+			);
+			path = Diagnostics;
+			sourceTree = "<group>";
+		};
 		C75371276AED62D6D25E342A /* Infrastructure */ = {
 			isa = PBXGroup;
 			children = (
 				2ABE9256239257110B577707 /* AlarmKit */,
 				EF33B65A8B4052F4BEBE142C /* Audio */,
+				BCB45D11F5FC1A5A5BCE9EF0 /* Diagnostics */,
+				291FD01B10D93EE0CCDCD52A /* Notifications */,
 				24844E0F5B83871AD1BD5CAB /* Persistence */,
 				8DFCA07B3486474424D41D5C /* UITesting */,
 			);
@@ -469,8 +501,10 @@
 				AB9AE7C59C8BAD6591A84F25 /* AudioSessionController.swift */,
 				097FDDA4A2D220EED55752EF /* AVAudioRouteProvider.swift */,
 				AEF74C9642F8283192D50D0D /* HeadphoneTonePlayer.swift */,
+				1A3EC2DAB3923F633EF8F85A /* SessionOutputVolume.swift */,
 				023B5A1C4A84712C4E94C259 /* SilentKeepAlive.swift */,
 				387FB09A6E5F1C329215447F /* SystemVibrator.swift */,
+				417BDB4F26118E7F7E06974B /* SystemVolumeWorkaround.swift */,
 			);
 			path = Audio;
 			sourceTree = "<group>";
@@ -668,8 +702,10 @@
 				5990A21EBFD065A7161A0B81 /* AlarmListModel.swift in Sources */,
 				74433182D8BBD9DB9F2E20E4 /* AlarmSettings.swift in Sources */,
 				6688FA22255D24A91F95A303 /* AlarmStore.swift in Sources */,
+				00F9644065489511ED6F4FC4 /* AlarmVolume.swift in Sources */,
 				5E439E15B85D8B4F396AC4E2 /* AudioOutput.swift in Sources */,
 				99D81E8AA37A2F0A593655B4 /* CountdownTimer.swift in Sources */,
+				9DEB8F5F39191521B7AD6961 /* DiagnosticsModel.swift in Sources */,
 				050C764F61536C2384130851 /* DueAlarmWatcher.swift in Sources */,
 				011694961FA837F370A28933 /* KeepAliveCoordinator.swift in Sources */,
 				843B3226D3BF8BE85AFA13C1 /* NavigationModel.swift in Sources */,
@@ -704,14 +740,18 @@
 				C986103626587CFBF1754225 /* HeadphoneAlarmApp.swift in Sources */,
 				E579751313DA4609A70533CC /* HeadphoneAlarmMetadata.swift in Sources */,
 				E95F4D8C4BD10236ED7939E6 /* HeadphoneTonePlayer.swift in Sources */,
+				8E43EA179746D4DE0FC44303 /* Log.swift in Sources */,
 				FCDF9BABE82C9B1244DE7CE4 /* Repositories.swift in Sources */,
+				82DEC3B373F42808D6A51E44 /* RingNotifier.swift in Sources */,
 				D3894A63C8E7D1AA01752350 /* RingingView.swift in Sources */,
 				54911163A2231920002C2362 /* RootView.swift in Sources */,
 				04054980BEA3DF80D0929409 /* RoundClockButtonStyle.swift in Sources */,
+				82F5FC80DCDF110B552D45C3 /* SessionOutputVolume.swift in Sources */,
 				BF36B328C3DE55B65EAC7764 /* SettingsView.swift in Sources */,
 				4CFAC7D69ABFBDAB6F6607E8 /* SilentKeepAlive.swift in Sources */,
 				5F71790822716484DE850E49 /* StopwatchView.swift in Sources */,
 				6D5EAD4977DE14CA083B3029 /* SystemVibrator.swift in Sources */,
+				9A776501E68D12C9FBCF3062 /* SystemVolumeWorkaround.swift in Sources */,
 				33DD40D6678E9B7C899E85D4 /* TimersView.swift in Sources */,
 				68D28D20A3140750A3111CF2 /* UITestingAdapters.swift in Sources */,
 			);

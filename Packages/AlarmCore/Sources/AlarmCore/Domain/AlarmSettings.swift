@@ -43,15 +43,23 @@ public struct AlarmSettings: Hashable, Sendable {
     public var selection: DeviceSelection
     public var fallback: NoHeadphonesFallback
     public var knownDevices: [KnownDevice]
+    /// Fraction of full volume for alarms and timers (`AlarmVolume.range`).
+    public private(set) var alarmVolume: Double
 
     public init(
         selection: DeviceSelection = .anyHeadphones,
         fallback: NoHeadphonesFallback = .vibrateOnly,
-        knownDevices: [KnownDevice] = []
+        knownDevices: [KnownDevice] = [],
+        alarmVolume: Double = AlarmVolume.default
     ) {
         self.selection = selection
         self.fallback = fallback
         self.knownDevices = knownDevices
+        self.alarmVolume = AlarmVolume.clamped(alarmVolume)
+    }
+
+    public mutating func setAlarmVolume(_ volume: Double) {
+        alarmVolume = AlarmVolume.clamped(volume)
     }
 
     public func isPermitted(_ output: AudioOutput) -> Bool {
@@ -130,7 +138,7 @@ public struct AlarmSettings: Hashable, Sendable {
 
 extension AlarmSettings: Codable {
     private enum CodingKeys: String, CodingKey {
-        case selection, fallback, knownDevices
+        case selection, fallback, knownDevices, alarmVolume
         case knownHeadphones // legacy
     }
 
@@ -158,6 +166,7 @@ extension AlarmSettings: Codable {
         if rawFallback == "playOnSpeaker" {
             selection.devices.insert(AudioOutput.builtInSpeakerID)
         }
+        alarmVolume = AlarmVolume.clamped(try container.decodeIfPresent(Double.self, forKey: .alarmVolume) ?? AlarmVolume.default)
     }
 
     public func encode(to encoder: Encoder) throws {
@@ -165,5 +174,6 @@ extension AlarmSettings: Codable {
         try container.encode(selection, forKey: .selection)
         try container.encode(fallback, forKey: .fallback)
         try container.encode(knownDevices, forKey: .knownDevices)
+        try container.encode(alarmVolume, forKey: .alarmVolume)
     }
 }

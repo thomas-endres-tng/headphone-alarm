@@ -41,8 +41,8 @@ Want a backup? Also tick a Bluetooth speaker or the **iPhone Speaker** in Settin
 
 # Before your first night
 
-1. **Allow alarms** — the first time you switch an alarm on, iOS asks
-   *"Allow Headphone Alarm to schedule alarms?"* → tap **Allow**.
+1. **Allow alarms and notifications** — iOS asks once for each → tap **Allow** both times.
+   The notification gives you Stop/Snooze on the Lock Screen while the alarm plays in your headphones.
 2. **Connect your devices once** while the app is open, so it learns them
    (AirPods, Bluetooth headphones or speakers, wired, USB-C, AirPlay).
 3. **Tick your alarm devices** in ⚙︎ Settings — as many as you like (default: *Any Headphones*).
@@ -142,7 +142,11 @@ layoutClass: gap-12
 
 # When the alarm rings
 
-The familiar iOS alarm appears on the Lock Screen with **Stop** and **Snooze**.
+What you see depends on where the sound goes:
+- **Sound on a ticked device** (e.g. AirPods): iOS's own alarm screen would force the
+  speaker, so the app takes over within a second. You get a **Lock Screen notification**:
+  **press and hold** it for **Snooze** / **Stop** (works while locked); a normal tap opens the app.
+- **Vibrate Only:** the familiar full-screen iOS alarm with **Stop** and **Snooze**.
 
 | Situation | What happens |
 |---|---|
@@ -212,6 +216,28 @@ Open with **⚙︎** on the alarm list.
 ::right::
 
 <img src="/screens/settings.png" class="h-110 mx-auto rounded-3xl border border-gray-700" />
+
+---
+
+# Settings: alarm volume
+
+One **Alarm Volume** slider (5–100 %) for all alarms and timers — like *Ringtone & Alerts* on the iPhone:
+
+- The alarm sounds at this volume **no matter how loud your music was** before.
+- Releasing the slider plays a short **preview** on the active (ticked) device.
+- Falling asleep with a **low volume** is fine: when the alarm rings, the app raises the volume
+  to the alarm volume and **sets it back** after Stop/Snooze.
+- Previews never change your volume.
+
+| Alarm volume | Your volume | Alarm plays at | Afterwards |
+|---|---|---|---|
+| 30 % | 60 % | **30 %** | 60 % |
+| 100 % | 15 % | **100 %** | back to 15 % |
+
+<div class="mt-4 opacity-70 text-sm">
+iOS has no official way for apps to change the volume; Headphone Alarm uses a workaround. If a
+future iOS blocks it, the app amplifies the tone itself instead (up to 4×).
+</div>
 
 ---
 layout: two-cols
@@ -302,7 +328,7 @@ layoutClass: gap-12
 
 1. Turn the **hours / min / sec** wheels (default 15 min).
 2. Optional: **Label** and **When Timer Ends** (sound; previews only in headphones).
-3. Tap **Start**. *Cancel* resets the wheels.
+3. Tap **Start**. The grey **Cancel** stops the timer you started last.
 
 **Running timers** appear at the top — soonest first:
 - orange ⏸ pauses, green ▶ resumes (the ring shows what's left)
@@ -322,7 +348,8 @@ layoutClass: gap-12
 
 # When a timer ends
 
-The system timer alert appears with **Stop** and **Repeat**:
+Like alarms: a Lock Screen notification with **Repeat** and **Stop** when it plays on a
+ticked device, or the iOS timer alert when it only vibrates:
 
 - **Stop** ends it and removes the timer.
 - **Repeat** starts the same duration again.
@@ -353,7 +380,8 @@ While a timer runs, the countdown is shown on the Lock Screen and in the Dynamic
 | Ticked speaker connected, but it vibrated | iOS was playing on another (unticked) device — switch in Control Center |
 | Warning *"Audio could not be activated"* | Another app is blocking audio; reopen the app |
 | Preview is silent | The active device isn't ticked — by design |
-| Speaker alarm too quiet | It uses the media volume — turn the volume up before bed |
+| Alarm too quiet | Check *Settings › Alarm Volume*. If the log says "volume workaround unavailable", iOS blocked raising the volume — turn it up before bed |
+| No Stop/Snooze on the Lock Screen | **Press and hold** the notification; if there is none, notifications for Headphone Alarm are off — *Settings › Notifications* |
 | Timer ended but no sound | Same as alarms: check the ticked devices and that the app wasn't swiped away |
 
 ---

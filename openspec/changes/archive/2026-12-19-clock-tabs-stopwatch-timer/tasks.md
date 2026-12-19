@@ -29,10 +29,10 @@
 
 ## 5. Docs & tests
 
-- [ ] 5.1 UI tests for tab switching, stopwatch and timers; verify they compile (run on host) *(compile ✓; execution blocked in sandbox — run on host)*
+- [x] 5.1 UI tests for tab switching, stopwatch and timers; verify they compile (run on host) *(all 7 UI tests passed on host, 2026-12-19)*
 - [x] 5.2 Update Slidev manual (start screen, Stopwatch, Timers, settings wording); verify `npm run build`
 - [x] 5.3 Update README/AGENTS.md where structure changed; verify `openspec validate --strict` for both changes
 
 ## Workflow follow-up
 
-- Run UI tests and on-device checks on the host (sandbox blocks testmanagerd).
+- On-device checks on a physical iPhone (see AGENTS.md §3).

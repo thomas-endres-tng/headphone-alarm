@@ -30,6 +30,8 @@ public protocol AlarmScheduling: AnyObject {
     /// Alarms the system currently knows about, with their state.
     func systemAlarms() -> [UUID: SystemAlarmState]
     func schedule(_ alarm: Alarm) async throws(AlarmSchedulingError)
+    /// One-off system alarm for a snooze after hand-off (ring-handoff design D2).
+    func scheduleSnooze(id: UUID, for alarm: Alarm, at date: Date) async throws(AlarmSchedulingError)
     func cancel(_ id: UUID)
     func stop(_ id: UUID)
     func snooze(_ id: UUID)
@@ -47,8 +49,23 @@ public protocol AudioRouteProviding: AnyObject {
 /// synchronously when the headphones disappear (AGENTS.md non-negotiables 1 and 3).
 @MainActor
 public protocol TonePlaying: AnyObject {
-    func play(_ tone: Tone, on output: AudioOutput, loop: Bool, duration: Duration?)
+    /// `volume`: gain on top of the device volume; > 1 amplifies (see `AlarmVolume`).
+    func play(_ tone: Tone, on output: AudioOutput, loop: Bool, duration: Duration?, volume: Double)
     func stop()
+}
+
+/// Current output volume of the device (0…1).
+@MainActor
+public protocol DeviceVolumeReading: AnyObject {
+    var outputVolume: Double { get }
+}
+
+/// Sets the device's output volume. iOS has no public API for this; the adapter uses an
+/// unofficial workaround (alarm-volume design D1b) and reports failure instead of throwing.
+@MainActor
+public protocol SystemVolumeControlling: AnyObject {
+    /// Returns false if the volume could not be set.
+    func setSystemVolume(_ volume: Double) -> Bool
 }
 
 @MainActor
@@ -71,6 +88,21 @@ public protocol TimerScheduling: AnyObject {
     func pauseTimer(_ id: UUID)
     func resumeTimer(_ id: UUID)
     func cancelTimer(_ id: UUID)
+}
+
+public enum RingNotificationAction: Sendable {
+    case stop
+    /// Snooze (alarm) or Repeat (timer).
+    case secondary
+}
+
+/// Lock Screen notification while the app rings itself after a hand-off.
+@MainActor
+public protocol RingNotifying: AnyObject {
+    func requestAuthorization() async
+    func show(id: UUID, title: String, secondaryAction: String?)
+    func hide()
+    func observe(_ handler: @escaping @MainActor (UUID, RingNotificationAction) -> Void)
 }
 
 /// Small persistent key-value storage (UserDefaults in production).

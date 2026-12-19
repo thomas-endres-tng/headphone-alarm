@@ -70,6 +70,11 @@ final class FakeScheduler: AlarmScheduling, TimerScheduling {
         calls.append("schedule \(alarm.id)")
         system[alarm.id] = .scheduled
     }
+    func scheduleSnooze(id: UUID, for alarm: Alarm, at date: Date) async throws(AlarmSchedulingError) {
+        if let scheduleError { throw scheduleError }
+        calls.append("scheduleSnooze \(id) for \(alarm.id)")
+        system[id] = .scheduled
+    }
     func cancel(_ id: UUID) { calls.append("cancel \(id)"); system[id] = nil }
     func stop(_ id: UUID) { calls.append("stop \(id)") }
     func snooze(_ id: UUID) { calls.append("snooze \(id)") }
@@ -104,10 +109,10 @@ final class FakeRouteProvider: AudioRouteProviding {
 
 @MainActor
 final class FakeTonePlayer: TonePlaying {
-    private(set) var played: [(tone: Tone, output: AudioOutput, loop: Bool)] = []
+    private(set) var played: [(tone: Tone, output: AudioOutput, loop: Bool, volume: Double)] = []
     private(set) var isPlaying = false
-    func play(_ tone: Tone, on output: AudioOutput, loop: Bool, duration: Duration?) {
-        played.append((tone, output, loop))
+    func play(_ tone: Tone, on output: AudioOutput, loop: Bool, duration: Duration?, volume: Double) {
+        played.append((tone, output, loop, volume))
         isPlaying = true
     }
     func stop() { isPlaying = false }
@@ -119,6 +124,29 @@ final class FakeVibrator: Vibrating {
     private(set) var startCount = 0
     func start() { isVibrating = true; startCount += 1 }
     func stop() { isVibrating = false }
+}
+
+@MainActor
+final class FakeNotifier: RingNotifying {
+    private(set) var shown: (id: UUID, title: String, secondaryAction: String?)?
+    private var handler: (@MainActor (UUID, RingNotificationAction) -> Void)?
+    func requestAuthorization() async {}
+    func show(id: UUID, title: String, secondaryAction: String?) { shown = (id, title, secondaryAction) }
+    func hide() { shown = nil }
+    func observe(_ handler: @escaping @MainActor (UUID, RingNotificationAction) -> Void) { self.handler = handler }
+    func tap(_ action: RingNotificationAction) { shown.map { handler?($0.id, action) } }
+}
+
+@MainActor
+final class FakeDeviceVolume: DeviceVolumeReading, SystemVolumeControlling {
+    var outputVolume: Double = 1
+    var canSet = true
+    private(set) var sets: [Double] = []
+    func setSystemVolume(_ volume: Double) -> Bool {
+        sets.append(volume)
+        if canSet { outputVolume = volume }
+        return canSet
+    }
 }
 
 @MainActor
@@ -154,6 +182,8 @@ struct World {
     let player = FakeTonePlayer()
     let vibrator = FakeVibrator()
     let keepAlive = FakeKeepAlive()
+    let deviceVolume = FakeDeviceVolume()
+    let notifier = FakeNotifier()
     let keyValues = InMemoryKeyValueStore()
     let coordinator: KeepAliveCoordinator
     let alarms: AlarmStore
@@ -183,10 +213,10 @@ struct World {
         routes = RouteMonitor(provider: routeProvider)
         ring = RingController(
             sources: [alarms, timers], settings: self.settings, routes: routes, scheduler: scheduler,
-            tonePlayer: player, vibrator: vibrator, sleeper: foreverSleeper, now: { clock.value }
+            tonePlayer: player, vibrator: vibrator, deviceVolume: deviceVolume, systemVolume: deviceVolume, notifier: notifier, sleeper: foreverSleeper, now: { clock.value }
         )
         ring.start()
     }
 
-    var previewer: TonePreviewer { TonePreviewer(routes: routes, settings: settings, player: player) }
+    var previewer: TonePreviewer { TonePreviewer(routes: routes, settings: settings, player: player, deviceVolume: deviceVolume) }
 }

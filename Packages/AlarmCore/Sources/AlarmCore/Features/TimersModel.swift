@@ -64,10 +64,11 @@ public final class TimersModel {
         await store.start(duration: duration.interval, label: label, sound: sound)
     }
 
-    /// The grey "Cancel" button next to Start resets the picker.
-    public func resetPicker() {
-        duration = .default
-        label = ""
+    /// The grey "Cancel" button cancels the most recently started timer, like the stock app.
+    public var canCancel: Bool { store.latestTimer != nil }
+
+    public func cancelLatest() {
+        store.latestTimer.map { store.cancel($0.id) }
     }
 
     public func select(_ sound: AlarmSound) {

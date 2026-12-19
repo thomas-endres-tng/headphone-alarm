@@ -6,7 +6,9 @@ public enum RingingConstants {
     public static let vibrationInterval: Duration = .seconds(2)
     public static let testSoundDuration: Duration = .seconds(3)
     /// A due event this close to an already handled one is a duplicate (AlarmKit + watcher).
-    public static let duplicateWindow: TimeInterval = 60
+    /// Both normally arrive within seconds (watcher seen 3 s late on device); 60 s swallowed an
+    /// alarm set one minute after the previous one (device log 2026-12-19 13:48).
+    public static let duplicateWindow: TimeInterval = 20
 }
 
 /// What is needed to ring a specific alarm occurrence.
@@ -17,19 +19,28 @@ public struct RingRequest: Hashable, Sendable {
     public var canSnooze: Bool
     /// When the occurrence became due; deduplicates AlarmKit and the safety-net watcher.
     public var occurrence: Date
+    /// The iOS alarm alert is on screen for this occurrence. While it is, iOS routes all audio
+    /// to the speaker and interrupts the app (ring-handoff design D1).
+    public var hasSystemAlert: Bool
 
-    public init(alarmID: UUID, kind: RingKind = .alarm, sound: AlarmSound, canSnooze: Bool, occurrence: Date) {
+    public init(
+        alarmID: UUID, kind: RingKind = .alarm, sound: AlarmSound, canSnooze: Bool,
+        occurrence: Date, hasSystemAlert: Bool = false
+    ) {
         self.alarmID = alarmID
         self.kind = kind
         self.sound = sound
         self.canSnooze = canSnooze
         self.occurrence = occurrence
+        self.hasSystemAlert = hasSystemAlert
     }
 }
 
 public struct Ringing: Hashable, Sendable {
     public var request: RingRequest
     public var outcome: RingOutcome
+    /// The iOS alert is still showing and does the vibrating; the app plays nothing itself.
+    public var systemAlertActive: Bool
 }
 
 public struct RingState: Hashable, Sendable {
@@ -61,12 +72,19 @@ public enum RingEffect: Hashable, Sendable {
     case stopVibration
     case scheduleAutoStop(UUID)
     case cancelAutoStop
+    /// The user (or auto-stop / Do Nothing) ends the occurrence via the system alert.
     case stopSystemAlarm(UUID)
     case snoozeSystemAlarm(UUID)
+    /// Remove the iOS alert (and the alarm) so the app can ring itself: while an AlarmKit alarm
+    /// is alerting, counting down or paused, iOS keeps the audio (device logs 2026-12-19).
+    case releaseSystemAlert(UUID)
+    case showRingingNotification(UUID)
+    case hideRingingNotification
     /// The occurrence is over (stopped, not snoozed): one-time alarms switch themselves off.
     case alarmFinished(UUID)
-    /// Snooze (alarm) or Repeat (timer) was chosen.
-    case alarmSnoozed(UUID)
+    /// Snooze (alarm) or Repeat (timer) was chosen. `needsReschedule`: the system alarm was
+    /// already handed off, so the source must schedule the next ring itself.
+    case alarmSnoozed(UUID, needsReschedule: Bool)
 }
 
 public struct RingEnvironment: Sendable {
@@ -89,56 +107,104 @@ public enum RingMachine {
         switch event {
         case .alarmDue(let request): return due(&state, request, env)
         case .environmentChanged: return reevaluate(&state, env)
-        case .stopRequested:
-            guard let id = state.ringing?.request.alarmID else { return [] }
-            return end(&state) + [.stopSystemAlarm(id), .alarmFinished(id)]
-        case .snoozeRequested:
-            guard let ringing = state.ringing, ringing.request.canSnooze else { return [] }
-            let id = ringing.request.alarmID
-            state.handledOccurrences[id] = nil
-            return end(&state) + [.snoozeSystemAlarm(id), .alarmSnoozed(id)]
-        case .systemStopped(let id):
-            return (isRinging(state, id) ? end(&state) : []) + [.alarmFinished(id)]
+        case .stopRequested: return finish(&state)
+        case .snoozeRequested: return snooze(&state)
+        case .systemStopped(let id): return systemStopped(&state, id)
         case .systemSnoozed(let id):
             state.handledOccurrences[id] = nil
-            return (isRinging(state, id) ? end(&state) : []) + [.alarmSnoozed(id)]
+            guard isRinging(state, id) else { return [.alarmSnoozed(id, needsReschedule: false)] }
+            guard state.ringing?.systemAlertActive == true else { return [] }
+            return end(&state) + [.alarmSnoozed(id, needsReschedule: false)]
         case .autoStopElapsed(let id):
             guard isRinging(state, id) else { return [] }
-            return end(&state) + [.stopSystemAlarm(id), .alarmFinished(id)]
+            return finish(&state)
         }
     }
 
     private static func due(_ state: inout RingState, _ request: RingRequest, _ env: RingEnvironment) -> [RingEffect] {
         let id = request.alarmID
-        guard !isRinging(state, id), !isDuplicate(state, request) else { return [] }
+        if isRinging(state, id) { return lateSystemAlert(&state, request) }
+        guard !isDuplicate(state, request) else { return [] }
         state.handledOccurrences[id] = request.occurrence
 
-        var effects: [RingEffect] = []
-        if let previous = state.ringing?.request.alarmID {
-            effects += end(&state) + [.stopSystemAlarm(previous), .alarmFinished(previous)]
-        }
+        let effects = finish(&state)
         let outcome = RingOutcomePolicy.outcome(sound: request.sound, route: env.route, settings: env.settings)
-        if outcome == .silent {
-            // "Do nothing": dismiss the (silent) system alert right away.
+        switch outcome {
+        case .silent:
+            // "Do Nothing": dismiss the system alert at once — it would vibrate otherwise.
             return effects + [.stopSystemAlarm(id), .alarmFinished(id)]
+        case .vibrate where request.hasSystemAlert:
+            // Keep the genuine iOS alarm screen; it vibrates and offers Stop/Snooze.
+            state.ringing = Ringing(request: request, outcome: outcome, systemAlertActive: true)
+            return effects + [.scheduleAutoStop(id)]
+        case .vibrate, .playTone:
+            state.ringing = Ringing(request: request, outcome: outcome, systemAlertActive: false)
+            return effects + handOff(request) + transition(from: nil, to: outcome) + [.showRingingNotification(id), .scheduleAutoStop(id)]
         }
-        state.ringing = Ringing(request: request, outcome: outcome)
-        return effects + transition(from: nil, to: outcome) + [.scheduleAutoStop(id)]
+    }
+
+    /// AlarmKit reported the alert after the watcher already started ringing: adopt it for
+    /// vibration, or dismiss it so it cannot take over the audio.
+    private static func lateSystemAlert(_ state: inout RingState, _ request: RingRequest) -> [RingEffect] {
+        guard request.hasSystemAlert, var ringing = state.ringing, !ringing.systemAlertActive else { return [] }
+        guard ringing.outcome == .vibrate else { return [.releaseSystemAlert(request.alarmID)] }
+        ringing.systemAlertActive = true
+        ringing.request.hasSystemAlert = true
+        state.ringing = ringing
+        return [.stopVibration, .hideRingingNotification]
     }
 
     private static func reevaluate(_ state: inout RingState, _ env: RingEnvironment) -> [RingEffect] {
         guard var ringing = state.ringing else { return [] }
         let outcome = RingOutcomePolicy.outcome(sound: ringing.request.sound, route: env.route, settings: env.settings)
+        if ringing.systemAlertActive {
+            // Only a tone justifies taking over from the system alert.
+            guard case .playTone = outcome else { return [] }
+            ringing.systemAlertActive = false
+            ringing.outcome = outcome
+            state.ringing = ringing
+            let id = ringing.request.alarmID
+            return [.releaseSystemAlert(id)] + transition(from: nil, to: outcome) + [.showRingingNotification(id)]
+        }
         let effects = transition(from: ringing.outcome, to: outcome)
         ringing.outcome = outcome
         state.ringing = ringing
         return effects
     }
 
+    private static func snooze(_ state: inout RingState) -> [RingEffect] {
+        guard let ringing = state.ringing, ringing.request.canSnooze else { return [] }
+        let id = ringing.request.alarmID
+        state.handledOccurrences[id] = nil
+        let viaSystem = ringing.systemAlertActive
+        return end(&state)
+            + (viaSystem ? [.snoozeSystemAlarm(id)] : [])
+            + [.alarmSnoozed(id, needsReschedule: !viaSystem)]
+    }
+
+    private static func systemStopped(_ state: inout RingState, _ id: UUID) -> [RingEffect] {
+        guard isRinging(state, id) else { return [.alarmFinished(id)] }
+        // Without an active system alert this is the echo of our own hand-off: keep ringing.
+        guard state.ringing?.systemAlertActive == true else { return [] }
+        return end(&state) + [.alarmFinished(id)]
+    }
+
+    /// Ends the current occurrence for good (Stop, auto-stop, replaced by another alarm).
+    private static func finish(_ state: inout RingState) -> [RingEffect] {
+        guard let ringing = state.ringing else { return [] }
+        let id = ringing.request.alarmID
+        return end(&state) + (ringing.systemAlertActive ? [.stopSystemAlarm(id)] : []) + [.alarmFinished(id)]
+    }
+
     private static func end(_ state: inout RingState) -> [RingEffect] {
-        let outcome = state.ringing?.outcome
+        guard let ringing = state.ringing else { return [] }
         state.ringing = nil
-        return transition(from: outcome, to: nil) + [.cancelAutoStop]
+        guard !ringing.systemAlertActive else { return [.cancelAutoStop] }
+        return transition(from: ringing.outcome, to: nil) + [.hideRingingNotification, .cancelAutoStop]
+    }
+
+    private static func handOff(_ request: RingRequest) -> [RingEffect] {
+        request.hasSystemAlert ? [.releaseSystemAlert(request.alarmID)] : []
     }
 
     private static func isDuplicate(_ state: RingState, _ request: RingRequest) -> Bool {

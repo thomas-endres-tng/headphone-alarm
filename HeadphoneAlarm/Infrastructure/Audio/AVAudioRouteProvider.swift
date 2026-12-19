@@ -15,7 +15,9 @@ final class AVAudioRouteProvider: AudioRouteProviding {
         ) { [weak self] _ in
             MainActor.assumeIsolated {
                 guard let self else { return }
-                handler(self.currentRoute)
+                let route = self.currentRoute
+                Log.event(.audio, "route changed → \(Log.describe(route))")
+                handler(route)
             }
         }
     }

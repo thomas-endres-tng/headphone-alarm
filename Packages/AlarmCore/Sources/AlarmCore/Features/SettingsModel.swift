@@ -16,7 +16,10 @@ public final class SettingsModel {
     public enum Strings {
         public static let noDevice = "No selected device connected"
         public static let playing = "Playing test sound…"
+        public static func percent(_ value: Double) -> String { "\(Int((value * 100).rounded()))%" }
     }
+
+    public static let volumePreviewDuration: Duration = .seconds(2)
 
     public private(set) var testSoundMessage: String?
 
@@ -28,6 +31,16 @@ public final class SettingsModel {
         self.store = store
         self.routes = routes
         self.previewer = previewer
+    }
+
+    public var alarmVolume: Double { store.settings.alarmVolume }
+    public var alarmVolumeText: String { Strings.percent(alarmVolume) }
+
+    public func setAlarmVolume(_ volume: Double) { store.setAlarmVolume(volume) }
+
+    /// Slider released: short preview at the new volume (permitted devices only).
+    public func previewVolume() {
+        previewer.preview(.tone(.default), duration: Self.volumePreviewDuration)
     }
 
     public var isAnyHeadphonesSelected: Bool { store.settings.selection.anyHeadphones }
@@ -54,6 +67,9 @@ public final class SettingsModel {
     public var currentAlarmOutputName: String? {
         RingOutcomePolicy.previewOutput(route: routes.route, settings: store.settings)?.displayName
     }
+
+    /// Re-reads the live route (call when Settings appears).
+    public func refresh() { routes.refresh() }
 
     public func toggleAnyHeadphones() { store.toggleAnyHeadphones() }
 

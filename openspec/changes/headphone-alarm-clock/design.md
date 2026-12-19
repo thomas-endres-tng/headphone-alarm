@@ -40,6 +40,11 @@ Hard platform facts that shape everything:
 ## Decisions
 
 ### D1 – Hybrid: AlarmKit for presentation & timing, in-process engine for audio
+
+> **Superseded in part by `ring-handoff`:** on-device testing showed the AlarmKit alert owns the
+> audio session while visible (interrupts the app, forces the speaker). The app now releases the
+> alert and rings itself whenever it plays a tone.
+
 AlarmKit schedules each enabled alarm (`.relative(time, repeats: .weekly/.never)`,
 `secondaryButtonBehavior: .countdown`, `postAlert = snooze`) with `sound: .named("silence.caf")`.
 The app observes `AlarmManager.alarmUpdates`; when an alarm enters `.alerting` the in-process

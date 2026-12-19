@@ -50,8 +50,10 @@ struct TimersView: View {
             }
             .frame(height: 200)
             HStack {
-                Button(Strings.cancel) { model.resetPicker() }
+                Button(Strings.cancel) { model.cancelLatest() }
                     .buttonStyle(RoundClockButtonStyle(role: .neutral))
+                    .disabled(!model.canCancel)
+                    .accessibilityIdentifier("cancelTimer")
                 Spacer()
                 Button(Strings.start) { Task { await model.start() } }
                     .buttonStyle(RoundClockButtonStyle(role: .start))

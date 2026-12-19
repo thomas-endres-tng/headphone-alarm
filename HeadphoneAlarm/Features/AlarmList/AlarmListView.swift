@@ -41,7 +41,7 @@ struct AlarmListView: View {
             AlarmEditorView(model: root.makeEditor(for: alarm(for: target)))
         }
         .sheet(isPresented: $showsSettings) {
-            SettingsView(model: root.settingsModel)
+            SettingsView(model: root.settingsModel, diagnostics: root.diagnostics)
         }
     }
 
@@ -72,6 +72,10 @@ struct AlarmListView: View {
                     if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
                 }
             }
+        }
+        if let message = model.schedulingErrorMessage {
+            BannerView(systemImage: "exclamationmark.triangle.fill", text: message) { EmptyView() }
+                .accessibilityIdentifier("schedulingError")
         }
         if model.showsKeepAliveWarning {
             BannerView(systemImage: "exclamationmark.triangle.fill", text: Strings.keepAliveWarning) { EmptyView() }

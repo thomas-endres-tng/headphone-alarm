@@ -19,6 +19,8 @@ public final class TimerStore {
     @ObservationIgnored private let keepAlive: KeepAliveCoordinator
     @ObservationIgnored private let now: @Sendable () -> Date
     @ObservationIgnored private var changeHandlers: [@MainActor () -> Void] = []
+    /// Last asynchronous follow-up (rescheduling after Repeat); awaited by tests.
+    @ObservationIgnored public private(set) var pendingWork: Task<Void, Never>?
 
     public init(
         storage: KeyValueStoring,
@@ -35,6 +37,9 @@ public final class TimerStore {
     }
 
     public var ids: Set<UUID> { Set(timers.map(\.id)) }
+
+    /// The most recently started active timer (target of the grey "Cancel" button).
+    public var latestTimer: CountdownTimer? { timers.last }
 
     public func timer(withID id: UUID) -> CountdownTimer? {
         timers.first { $0.id == id }
@@ -134,12 +139,23 @@ extension TimerStore: RingSource, DueSource {
     public func finished(_ id: UUID) {
         guard timer(withID: id) != nil else { return }
         timers.removeAll { $0.id == id }
+        scheduler.cancelTimer(id)
         commit()
     }
 
-    /// "Repeat": AlarmKit restarts its countdown; mirror it locally.
-    public func snoozed(_ id: UUID) {
+    /// "Repeat": restart locally. Via the system alert AlarmKit restarts its own countdown;
+    /// after a hand-off the system timer is gone and must be scheduled again.
+    public func snoozed(_ id: UUID, needsReschedule: Bool) {
         update(id) { $0.restart(at: now()) }
+        guard needsReschedule, let timer = timer(withID: id) else { return }
+        pendingWork = Task {
+            do throws(AlarmSchedulingError) {
+                try await scheduler.scheduleTimer(timer, remaining: timer.duration)
+                lastError = nil
+            } catch {
+                lastError = error
+            }
+        }
     }
 
     public func upcomingDue(after date: Date) -> [(id: UUID, date: Date)] {

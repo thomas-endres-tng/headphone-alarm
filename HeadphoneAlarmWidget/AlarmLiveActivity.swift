@@ -11,6 +11,8 @@ struct HeadphoneAlarmWidgetBundle: WidgetBundle {
 }
 
 /// Lock Screen / Dynamic Island presentation for running timers and snoozed alarms.
+/// (While ringing in headphones the app shows a notification instead: an AlarmKit Live Activity
+/// keeps the audio session and silences the headphones — device log 2026-12-19.)
 struct AlarmLiveActivity: Widget {
     var body: some WidgetConfiguration {
         ActivityConfiguration(for: AlarmAttributes<HeadphoneAlarmMetadata>.self) { context in

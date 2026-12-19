@@ -37,6 +37,7 @@ enum UITestingAdapters {
         func cancel(_ id: UUID) { system[id] = nil }
         func stop(_ id: UUID) {}
         func snooze(_ id: UUID) {}
+        func scheduleSnooze(id: UUID, for alarm: Alarm, at date: Date) async throws(AlarmSchedulingError) { system[id] = .scheduled }
         func observe(_ handler: @escaping @MainActor ([UUID: SystemAlarmState]) -> Void) {}
         func scheduleTimer(_ timer: CountdownTimer, remaining: TimeInterval) async throws(AlarmSchedulingError) {
             system[timer.id] = .countdown
@@ -54,8 +55,14 @@ enum UITestingAdapters {
     }
 
     @MainActor
-    final class Silent: TonePlaying, Vibrating, KeepAliveControlling {
-        func play(_ tone: Tone, on output: AudioOutput, loop: Bool, duration: Duration?) {}
+    final class Silent: TonePlaying, Vibrating, KeepAliveControlling, RingNotifying, DeviceVolumeReading, SystemVolumeControlling {
+        let outputVolume = 0.5
+        func setSystemVolume(_ volume: Double) -> Bool { false }
+        func play(_ tone: Tone, on output: AudioOutput, loop: Bool, duration: Duration?, volume: Double) {}
+        func requestAuthorization() async {}
+        func show(id: UUID, title: String, secondaryAction: String?) {}
+        func hide() {}
+        func observe(_ handler: @escaping @MainActor (UUID, RingNotificationAction) -> Void) {}
         func stop() {}
         func start() {}
         func setActive(_ active: Bool) -> Bool { true }

@@ -22,6 +22,7 @@ public final class SettingsStore {
     public func toggle(_ output: AudioOutput) { update { $0.toggle(output) } }
     public func forget(_ selectionID: String) { update { $0.forget(selectionID) } }
     public func setFallback(_ fallback: NoHeadphonesFallback) { update { $0.fallback = fallback } }
+    public func setAlarmVolume(_ volume: Double) { update { $0.setAlarmVolume(volume) } }
 
     public func remember(_ route: AudioRoute, at date: Date) {
         var copy = settings
@@ -38,19 +39,30 @@ public final class SettingsStore {
 }
 
 /// Observable mirror of the current audio route; the only subscriber of `AudioRouteProviding`.
+/// iOS does not reliably post route-change notifications while the app's audio session is
+/// inactive, so callers `refresh()` before every decision (design.md D1).
 @MainActor
 @Observable
 public final class RouteMonitor {
     public private(set) var route: AudioRoute
+    @ObservationIgnored private let provider: AudioRouteProviding
     @ObservationIgnored private var handlers: [@MainActor (AudioRoute) -> Void] = []
 
     public init(provider: AudioRouteProviding) {
+        self.provider = provider
         route = provider.currentRoute
-        provider.observe { [weak self] route in
-            guard let self else { return }
-            self.route = route
-            self.handlers.forEach { $0(route) }
-        }
+        provider.observe { [weak self] route in self?.update(route) }
+    }
+
+    /// Re-reads the live route; notifies listeners only if it changed.
+    public func refresh() {
+        update(provider.currentRoute)
+    }
+
+    private func update(_ newRoute: AudioRoute) {
+        guard newRoute != route else { return }
+        route = newRoute
+        handlers.forEach { $0(newRoute) }
     }
 
     public func onChange(_ handler: @escaping @MainActor (AudioRoute) -> Void) {

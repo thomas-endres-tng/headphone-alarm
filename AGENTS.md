@@ -16,11 +16,21 @@ the rule wins; when it conflicts with the spec, update the spec first (OpenSpec 
    `AlarmSettings.permittedOutput`. New ringing things implement `RingSource`
    and reuse `RingMachine` — never a second ring pipeline. No `AVAudioPlayer.play()` in a view. No "temporary" debug beeps.
 2. AlarmKit alarms and timers are always scheduled with the bundled **silent** sound (`silence.caf`).
+   While the iOS alarm alert is on screen it owns audio (interrupts us, forces the speaker), so
+   before the app plays a tone it MUST **hand off**: remove the AlarmKit alarm
+   (`releaseSystemAlert` → `AlarmManager.stop`) and ring itself with the Lock Screen notification.
+   Never keep an AlarmKit alarm alerting/counting down/paused while playing: iOS holds the audio
+   for all of these (device logs 2026-12-19). Only *Vibrate Only* keeps the iOS alert.
 3. On any route change away from the output being played on (e.g. `.oldDeviceUnavailable`),
    audio stops synchronously before anything else; the ring controller then re-applies the policy.
 4. Parity with the stock Clock app: wording, defaults (label "Alarm", snooze on / 9 min, Repeat
    "Never"), layout and gestures. Deviations need a spec change.
 5. Public API only. No private frameworks, no KVC on Apple types.
+   **Single documented exception** (user decision, alarm-volume D1b): `SystemVolumeWorkaround`
+   sets the device volume via an off-screen `MPVolumeView` slider so alarms can be louder than a
+   low sleeping volume. It lives only in that file, must log, must report failure (core then boosts
+   digitally ≤ 4×), and the original volume is restored when the occurrence ends. No other code
+   may touch `MPVolumeView`.
 
 ## 1. Architecture
 
@@ -32,7 +42,7 @@ HeadphoneAlarm/            iOS app target – UI + adapters + composition root
   Infrastructure/          Adapters implementing AlarmCore ports (AlarmKit, AVFoundation,
                            AudioToolbox, persistence)
   Resources/               Assets, tones
-HeadphoneAlarmWidget/      Widget extension (AlarmKit Live Activity) – presentation only
+HeadphoneAlarmWidget/      Widget extension (AlarmKit Live Activity: timer/snooze countdowns) – presentation only
 Shared/                    Code compiled into app AND widget (AlarmMetadata, LiveActivityIntents)
 Packages/AlarmCore/        Platform-free core: Domain, Ringing, Ports, Features (@Observable models).
                            SwiftPM package for `swift test`; the Xcode project compiles the same
@@ -56,6 +66,9 @@ Rules:
 - **Concurrency.** Swift 6 strict concurrency, no `@unchecked Sendable` without a comment
   explaining the invariant. UI models are `@MainActor`. No `DispatchQueue.main.asyncAfter` for
   logic; inject a `Clock`/`now` instead.
+- **System callbacks.** Implement Apple delegate methods with completion handlers and call the
+  completion on the main thread; never use the `async` delegate variants from `nonisolated`
+  code (UNUserNotificationCenter `async` didReceive crashed the app on every notification tap).
 - **Time.** Never call `Date()` in core logic; inject `now: () -> Date` and `Calendar`.
   Stopwatch and timers are stored as dates/remaining time, never as ticking counters.
 - **Keep-alive.** Only `KeepAliveCoordinator` talks to `KeepAliveControlling`; stores declare a demand.
@@ -97,9 +110,14 @@ Rules:
 - **Screenshots for the manual:** launch with
   `-ui-testing -demo-data [-no-headphones] [-tick-speaker] [-tab alarms|stopwatch|timers] [-screen editor|settings|ringing|timer-ringing]`
   and capture with `xcrun simctl io booted screenshot docs/manual/public/screens/<name>.png`.
+- **Device diagnostics:** `scripts/device.sh pull-log` (event log incl. audio health checks),
+  `scripts/device.sh crashes` (crash reports → `build/crashes/`); debug launch argument
+  `-selftest-audio` plays through the real audio pipeline and logs each step (simulator too).
 - **Manual device checklist** (cannot be automated: real AlarmKit + Bluetooth): locked-phone
   ring with AirPods, unplug while ringing (no speaker sound; with *iPhone Speaker* ticked: continues
-  on the speaker), ticked vs. unticked Bluetooth speaker (plays / stays silent), snooze, Do-nothing mode, timer end
+  on the speaker), ticked vs. unticked Bluetooth speaker (plays / stays silent), ringing notification
+  Stop/Snooze/Repeat (locked: no restart at unlock), alarm volume 30 % with high device volume (quieter), alarm volume 100 % with 15 % device volume
+  (loud, 15 % restored after Stop/Snooze, phone locked), alarm still ringing in AirPods after > 1 min, snooze, Do-nothing mode, timer end
   with Repeat, timer pause/resume from the app while locked, stopwatch after app termination.
 
 ## 4. Workflow

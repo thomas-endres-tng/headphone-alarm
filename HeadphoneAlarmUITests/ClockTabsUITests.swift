@@ -61,5 +61,12 @@ final class ClockTabsUITests: XCTestCase {
         app.buttons["Delete"].tap()
         XCTAssertFalse(app.buttons["Resume"].waitForExistence(timeout: 1))
         XCTAssertTrue(app.staticTexts["Recents"].exists)
+        XCTAssertFalse(app.buttons["cancelTimer"].isEnabled)
+
+        app.buttons["startTimer"].tap()
+        XCTAssertTrue(app.buttons["Pause"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["cancelTimer"].isEnabled)
+        app.buttons["cancelTimer"].tap()
+        XCTAssertFalse(app.buttons["Pause"].waitForExistence(timeout: 1))
     }
 }

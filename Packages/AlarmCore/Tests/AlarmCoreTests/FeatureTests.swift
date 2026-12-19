@@ -38,6 +38,20 @@ struct AlarmManagementTests {
         #expect(world.alarmRepository.stored == world.alarms.alarms)
     }
 
+    @Test("Default label is a placeholder: new editor starts empty, custom labels are kept")
+    func labelPlaceholder() {
+        let world = World()
+        func editor(_ alarm: Alarm?) -> AlarmEditorModel {
+            AlarmEditorModel(
+                alarm: alarm, defaultTime: AlarmTime(hour: 7, minute: 0), store: world.alarms,
+                summary: RepeatSummary(), calendar: world.calendar, previewer: world.previewer
+            )
+        }
+        #expect(editor(nil).label == "")
+        #expect(editor(Alarm(time: AlarmTime(hour: 7, minute: 0))).label == "")
+        #expect(editor(Alarm(time: AlarmTime(hour: 7, minute: 0), label: "Gym")).label == "Gym")
+    }
+
     @Test("Editing a disabled alarm enables and reschedules it")
     func editDisabled() async {
         let alarm = Alarm(time: AlarmTime(hour: 7, minute: 0), isEnabled: false)
@@ -125,12 +139,28 @@ struct RingControllerTests {
         #expect(world.player.played.first?.tone == .chimes)
     }
 
-    @Test("Speaker safety: never plays a tone on the speaker")
+    @Test("Speaker safety: never plays a tone on the speaker; the iOS alarm screen vibrates")
     func speakerSafety() {
         let world = World(alarms: [oneShot], route: .speaker)
         world.scheduler.emit([oneShot.id: .alerting])
         #expect(world.player.played.isEmpty)
-        #expect(world.vibrator.isVibrating)
+        #expect(world.ring.state.ringing?.systemAlertActive == true)
+        #expect(!world.scheduler.calls.contains("stop \(oneShot.id)"))
+        #expect(world.notifier.shown == nil)
+    }
+
+    @Test("Hand-off: AlarmKit alert removed, tone in AirPods, notification shown")
+    func handOff() {
+        let world = World(alarms: [oneShot], route: Outputs.route(Outputs.airPods))
+        world.scheduler.emit([oneShot.id: .alerting])
+        #expect(world.scheduler.calls.last == "stop \(oneShot.id)")
+        #expect(world.player.isPlaying)
+        #expect(world.notifier.shown?.title == "Alarm")
+        #expect(world.notifier.shown?.secondaryAction == "Snooze")
+        // The removal echoes as "alert gone" — the alarm must keep ringing.
+        world.scheduler.emit([:])
+        #expect(world.player.isPlaying)
+        #expect(world.alarms.alarm(withID: oneShot.id)?.isEnabled == true)
     }
 
     @Test("Unplugging with iPhone Speaker ticked moves the alarm to the speaker")
@@ -143,7 +173,7 @@ struct RingControllerTests {
         #expect(!world.vibrator.isVibrating)
     }
 
-    @Test("Unplugging headphones while ringing stops tone and vibrates")
+    @Test("Unplugging headphones after hand-off stops tone and vibrates")
     func unplug() {
         let world = World(alarms: [oneShot], route: Outputs.route(Outputs.airPods))
         world.scheduler.emit([oneShot.id: .alerting])
@@ -153,12 +183,26 @@ struct RingControllerTests {
         #expect(world.player.played.count == 1)
     }
 
-    @Test("Stop from lock screen stops sound and switches one-time alarm off")
-    func lockScreenStop() {
-        let world = World(alarms: [oneShot], route: Outputs.route(Outputs.airPods))
+    @Test("Stop on the locked notification: no restart when the audio route comes back at unlock")
+    func notificationStop() {
+        let world = World(alarms: [oneShot], settings: AlarmSettings(fallback: .doNothing), route: Outputs.route(Outputs.airPods))
         world.scheduler.emit([oneShot.id: .alerting])
         world.scheduler.emit([:])
+        world.routeProvider.change(to: .speaker)
+        world.notifier.tap(.stop)
+        world.routeProvider.change(to: Outputs.route(Outputs.airPods))
+        #expect(!world.ring.state.isRinging)
         #expect(!world.player.isPlaying)
+        #expect(world.notifier.shown == nil)
+        #expect(world.alarms.alarm(withID: oneShot.id)?.isEnabled == false)
+    }
+
+    @Test("Stop from the iOS alarm screen (Vibrate Only)")
+    func systemScreenStop() {
+        let world = World(alarms: [oneShot], route: .speaker)
+        world.scheduler.emit([oneShot.id: .alerting])
+        world.scheduler.emit([:])
+        #expect(!world.ring.state.isRinging)
         #expect(world.alarms.alarm(withID: oneShot.id)?.isEnabled == false)
     }
 
@@ -169,7 +213,7 @@ struct RingControllerTests {
         world.scheduler.emit([alarm.id: .alerting])
         world.ring.stop()
         #expect(world.alarms.alarm(withID: alarm.id)?.isEnabled == true)
-        #expect(world.scheduler.calls.contains("stop \(alarm.id)"))
+        #expect(!world.player.isPlaying)
     }
 
     @Test("Do nothing: no sound, no vibration, system alert dismissed")
@@ -181,17 +225,55 @@ struct RingControllerTests {
         #expect(world.scheduler.calls.contains("stop \(oneShot.id)"))
     }
 
-    @Test("Headphones removed during snooze → vibrate on re-ring")
-    func snoozeThenUnplug() {
+    @Test("Snooze on the notification schedules a one-off system alarm that rings like the original")
+    func snoozeAfterHandOff() async throws {
+        let world = World(alarms: [oneShot], route: Outputs.route(Outputs.airPods))
+        world.scheduler.emit([oneShot.id: .alerting])
+        world.scheduler.emit([:])
+        world.notifier.tap(.secondary)
+        await world.alarms.pendingWork?.value
+        let snooze = try #require(world.alarms.alarm(withID: oneShot.id)?.pendingSnooze)
+        #expect(snooze.fireDate == world.now.value.addingTimeInterval(9 * 60))
+        #expect(world.scheduler.calls.contains("scheduleSnooze \(snooze.id) for \(oneShot.id)"))
+        #expect(world.alarms.upcomingDue(after: world.now.value).contains { $0.id == snooze.id })
+
+        // Headphones removed during snooze → the snooze alarm keeps the iOS screen (vibrate).
+        world.routeProvider.change(to: .speaker)
+        world.now.value = snooze.fireDate
+        world.scheduler.emit([snooze.id: .alerting])
+        #expect(world.ring.state.ringing?.systemAlertActive == true)
+        #expect(world.player.played.count == 1)
+
+        // Stopping the snooze finishes the original one-time alarm.
+        world.scheduler.emit([:])
+        #expect(world.alarms.alarm(withID: oneShot.id)?.isEnabled == false)
+        #expect(world.alarms.alarm(withID: oneShot.id)?.pendingSnooze == nil)
+    }
+
+    @Test("Disabling a snoozed alarm cancels the pending snooze")
+    func disableCancelsSnooze() async throws {
         let world = World(alarms: [oneShot], route: Outputs.route(Outputs.airPods))
         world.scheduler.emit([oneShot.id: .alerting])
         world.ring.snooze()
-        world.scheduler.emit([oneShot.id: .countdown])
-        world.routeProvider.change(to: .speaker)
-        world.now.value = world.now.value.addingTimeInterval(9 * 60)
-        world.scheduler.emit([oneShot.id: .alerting])
-        #expect(world.vibrator.isVibrating)
-        #expect(world.player.played.count == 1)
+        await world.alarms.pendingWork?.value
+        let snooze = try #require(world.alarms.alarm(withID: oneShot.id)?.pendingSnooze)
+        await world.alarms.setEnabled(oneShot.id, false)
+        #expect(world.scheduler.calls.contains("cancel \(snooze.id)"))
+        #expect(world.alarms.alarm(withID: oneShot.id)?.pendingSnooze == nil)
+    }
+
+    @Test("Reconciliation keeps live snoozes and does not disable snoozed one-time alarms")
+    func reconcileSnooze() {
+        let now = TestCalendar.date(2026, 12, 18, 7, 5)
+        let snooze = PendingSnooze(fireDate: TestCalendar.date(2026, 12, 18, 7, 9))
+        let snoozed = Alarm(time: AlarmTime(hour: 7, minute: 0), scheduledFireDate: TestCalendar.date(2026, 12, 18, 7, 0), pendingSnooze: snooze)
+        let plan = AlarmReconciler.plan(alarms: [snoozed], system: [snooze.id], now: now)
+        #expect(plan.cancel.isEmpty)
+        #expect(plan.disable.isEmpty)
+        #expect(plan.clearSnooze.isEmpty)
+        let later = AlarmReconciler.plan(alarms: [snoozed], system: [], now: TestCalendar.date(2026, 12, 18, 8, 0))
+        #expect(later.clearSnooze == [snoozed.id])
+        #expect(later.disable == [snoozed.id])
     }
 
     @Test("Route changes remember headphones")

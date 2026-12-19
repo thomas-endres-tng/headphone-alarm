@@ -70,6 +70,17 @@ public struct SnoozeSetting: Codable, Hashable, Sendable {
     }
 }
 
+/// A snooze after hand-off: a one-off system alarm with its own id (ring-handoff design D2).
+public struct PendingSnooze: Codable, Hashable, Sendable {
+    public var id: UUID
+    public var fireDate: Date
+
+    public init(id: UUID = UUID(), fireDate: Date) {
+        self.id = id
+        self.fireDate = fireDate
+    }
+}
+
 public struct Alarm: Identifiable, Codable, Hashable, Sendable {
     public enum Defaults {
         public static let label = "Alarm"
@@ -86,6 +97,7 @@ public struct Alarm: Identifiable, Codable, Hashable, Sendable {
     /// For one-time alarms: the instant it was scheduled to ring. Used to detect, after a
     /// relaunch, that it already rang while the app was not running.
     public var scheduledFireDate: Date?
+    public var pendingSnooze: PendingSnooze?
 
     public init(
         id: UUID = UUID(),
@@ -95,7 +107,8 @@ public struct Alarm: Identifiable, Codable, Hashable, Sendable {
         sound: AlarmSound = .tone(.default),
         snooze: SnoozeSetting = SnoozeSetting(),
         isEnabled: Bool = true,
-        scheduledFireDate: Date? = nil
+        scheduledFireDate: Date? = nil,
+        pendingSnooze: PendingSnooze? = nil
     ) {
         self.id = id
         self.time = time
@@ -105,6 +118,7 @@ public struct Alarm: Identifiable, Codable, Hashable, Sendable {
         self.snooze = snooze
         self.isEnabled = isEnabled
         self.scheduledFireDate = scheduledFireDate
+        self.pendingSnooze = pendingSnooze
     }
 
     public var isRepeating: Bool { !repeatDays.isEmpty }

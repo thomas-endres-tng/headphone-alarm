@@ -31,7 +31,7 @@
 - [x] 4.4 Widget extension with Live Activity for snooze countdown; verify build
 - [x] 4.5 SwiftUI screens: Alarms list, Add/Edit sheet (wheel, Repeat, Label, Sound, Snooze), Settings; verify visually in simulator against the stock Clock app
 - [x] 4.6 Generate original tones + `silence.caf` and add to bundle; verify files play in Sound picker preview
-- [ ] 4.7 Composition root with `-ui-testing` mode; verify UI test add/edit/delete passes on simulator *(composition ✓ via simctl screenshots; XCUITest must run on host — sandbox blocks testmanagerd)*
+- [x] 4.7 Composition root with `-ui-testing` mode; verify UI test add/edit/delete passes on simulator *(passed on host simulator, 2026-12-19)*
 
 ## 5. Documentation
 
@@ -40,7 +40,7 @@
 
 ## 6. Integration
 
-- [ ] 6.1 Run `swift test`, simulator build and UI tests together; verify all green and `openspec validate --strict` passes *(unit tests + build + validate ✓; UI tests pending on host)*
+- [x] 6.1 Run `swift test`, simulator build and UI tests together; verify all green and `openspec validate --strict` passes *(unit + UI tests green on host, 2026-12-19)*
 
 ## Workflow follow-up
 

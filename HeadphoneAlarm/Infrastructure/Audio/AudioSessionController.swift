@@ -7,15 +7,22 @@ final class AudioSessionController {
     enum Mode { case idle, ringing }
 
     private let session = AVAudioSession.sharedInstance()
+    private(set) var mode: Mode = .idle
+
+    /// Re-activate after an interruption without downgrading a ringing session to idle.
+    @discardableResult
+    func reactivate() -> Bool { activate(mode) }
 
     @discardableResult
     func activate(_ mode: Mode) -> Bool {
+        self.mode = mode
         let options: AVAudioSession.CategoryOptions = mode == .ringing ? [.duckOthers] : [.mixWithOthers]
         do {
             try session.setCategory(.playback, mode: .default, options: options)
             try session.setActive(true)
             return true
         } catch {
+            Log.event(.audio, "session activation (\(mode)) failed: \(String(describing: error))")
             return false
         }
     }

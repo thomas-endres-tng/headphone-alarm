@@ -34,6 +34,7 @@ struct AlarmEditorView: View {
                     } label: {
                         LabeledContent(Strings.repeatTitle, value: model.repeatText)
                     }
+                    .accessibilityIdentifier("repeatRow")
                     LabeledContent(Strings.label) {
                         TextField(Alarm.Defaults.label, text: $model.label)
                             .multilineTextAlignment(.trailing)
@@ -44,6 +45,7 @@ struct AlarmEditorView: View {
                     } label: {
                         LabeledContent(Strings.sound, value: model.sound.displayName)
                     }
+                    .accessibilityIdentifier("soundRow")
                     Toggle(Strings.snooze, isOn: $model.snooze.isEnabled)
                         .tint(.green)
                     if model.snooze.isEnabled {

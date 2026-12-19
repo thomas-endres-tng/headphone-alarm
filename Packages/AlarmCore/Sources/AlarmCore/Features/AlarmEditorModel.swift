@@ -32,7 +32,8 @@ public final class AlarmEditorModel {
         self.id = draft.id
         self.time = draft.time
         self.repeatDays = draft.repeatDays
-        self.label = draft.label
+        // The default label is shown as placeholder, not as editable text (stock behaviour).
+        self.label = draft.label == Alarm.Defaults.label ? "" : draft.label
         self.sound = draft.sound
         self.snooze = draft.snooze
         self.store = store
@@ -95,21 +96,26 @@ public final class TonePreviewer {
     private let routes: RouteMonitor
     private let settings: SettingsStore
     private let player: TonePlaying
+    private let deviceVolume: DeviceVolumeReading
 
-    public init(routes: RouteMonitor, settings: SettingsStore, player: TonePlaying) {
+    public init(routes: RouteMonitor, settings: SettingsStore, player: TonePlaying, deviceVolume: DeviceVolumeReading) {
         self.routes = routes
         self.settings = settings
         self.player = player
+        self.deviceVolume = deviceVolume
     }
 
     @discardableResult
     public func preview(_ sound: AlarmSound, duration: Duration? = nil) -> Result {
         player.stop()
+        routes.refresh()
         guard case .tone(let tone) = sound else { return .nothingToPlay }
         guard let output = RingOutcomePolicy.previewOutput(route: routes.route, settings: settings.settings) else {
             return .noPermittedOutput
         }
-        player.play(tone, on: output, loop: false, duration: duration)
+        // Previews never change the device volume; they only boost (alarm-volume design D1).
+        let gain = AlarmVolume.boostGain(target: settings.settings.alarmVolume, deviceVolume: deviceVolume.outputVolume)
+        player.play(tone, on: output, loop: false, duration: duration, volume: gain)
         return .played
     }
 
