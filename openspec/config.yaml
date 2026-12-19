@@ -1,0 +1,17 @@
+schema: spec-driven
+
+context: |
+  Native iOS app (Swift 6, SwiftUI, iOS 26+), built with XcodeGen (project.yml) and Xcode 26.
+  Goal: replicate the stock iOS Clock "Alarms" tab 1:1 (UX, behaviour, wording) with one
+  deliberate deviation: alarm audio MUST only ever be played through headphones, never the
+  built-in speaker. Platform limits (no private APIs, App Store-compatible) must be respected
+  and documented honestly where parity with the system app is impossible.
+  Implementation guardrails live in AGENTS.md (architecture, clean code, testing).
+
+rules:
+  proposal:
+    - Always state what is out of scope
+  design:
+    - Call out every iOS platform limitation that affects parity with the stock Clock app
+  tasks:
+    - Every task that adds logic must include its unit tests

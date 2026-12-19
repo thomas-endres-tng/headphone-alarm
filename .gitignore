@@ -1,0 +1,10 @@
+.DS_Store
+*.xcodeproj/xcuserdata/
+*.xcworkspace/xcuserdata/
+HeadphoneAlarmSandbox.xcodeproj/
+Packages/AlarmCore/.build/
+DerivedData/
+build-assets/
+docs/manual/node_modules/
+docs/manual/dist/
+.opencode/node_modules/

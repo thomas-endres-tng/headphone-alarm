@@ -1,0 +1,86 @@
+name: HeadphoneAlarm
+options:
+  bundleIdPrefix: com.endrest.headphonealarm
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  # Same sources as the Swift package (used by `swift test`); built as a framework so the
+  # Xcode build does not depend on SwiftPM resolution.
+  AlarmCore:
+    type: framework
+    platform: iOS
+    sources:
+      - Packages/AlarmCore/Sources/AlarmCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.endrest.headphonealarm.core
+        GENERATE_INFOPLIST_FILE: YES
+        TARGETED_DEVICE_FAMILY: "1"
+  HeadphoneAlarm:
+    type: application
+    platform: iOS
+    sources:
+      - HeadphoneAlarm
+      - Shared
+    dependencies:
+      - target: AlarmCore
+      - target: HeadphoneAlarmWidget
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.endrest.headphonealarm
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "1"
+    info:
+      path: HeadphoneAlarm/Info.plist
+      properties:
+        CFBundleDisplayName: Headphone Alarm
+        NSAlarmKitUsageDescription: Headphone Alarm schedules your alarms so they can ring on the Lock Screen — through your headphones only.
+        NSSupportsLiveActivities: true
+        UIBackgroundModes: [audio]
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+  HeadphoneAlarmWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - HeadphoneAlarmWidget
+      - Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.endrest.headphonealarm.widget
+        TARGETED_DEVICE_FAMILY: "1"
+    info:
+      path: HeadphoneAlarmWidget/Info.plist
+      properties:
+        CFBundleDisplayName: Headphone Alarm
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+  HeadphoneAlarmUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - HeadphoneAlarmUITests
+    dependencies:
+      - target: HeadphoneAlarm
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.endrest.headphonealarm.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: HeadphoneAlarm
+schemes:
+  HeadphoneAlarm:
+    build:
+      targets:
+        HeadphoneAlarm: all
+    test:
+      targets:
+        - HeadphoneAlarmUITests

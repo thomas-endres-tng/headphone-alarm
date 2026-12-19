@@ -1,0 +1,1063 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		011694961FA837F370A28933 /* KeepAliveCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = B355085642FCBA1A2750EBA1 /* KeepAliveCoordinator.swift */; };
+		01AB5BEFDA6CC6D647C59756 /* SettingsModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D77FCEF9619CD38D8AC3EAF /* SettingsModel.swift */; };
+		04054980BEA3DF80D0929409 /* RoundClockButtonStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 598CD94D33C96B0F1B8906AB /* RoundClockButtonStyle.swift */; };
+		050C764F61536C2384130851 /* DueAlarmWatcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5006FA21607EF442E63F6F8C /* DueAlarmWatcher.swift */; };
+		051B7FF0C151D6DBE1644B9B /* StopwatchModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 934788479C947AE67F626163 /* StopwatchModel.swift */; };
+		0C80B272CE2BFE1B7184A1A0 /* CompositionRoot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6ACD6C7F1F4FDB5B7A80CC65 /* CompositionRoot.swift */; };
+		18D037A0A1988059AE4D7CD8 /* Stopwatch.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE85D3BC675EC07E5570E8D3 /* Stopwatch.swift */; };
+		1FB2E8182A9AD662EAD3CA2E /* HeadphoneAlarmMetadata.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CBD3FFD5A9BBA81E35EE831 /* HeadphoneAlarmMetadata.swift */; };
+		20CC0453D66C6ADF8E9466DE /* SettingsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DA2E97FC2937AFEF852A118 /* SettingsStore.swift */; };
+		2A92017AC14AB2202F3FB3D6 /* Alarm.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7728CD11CF7627BC9B953B5 /* Alarm.swift */; };
+		2FCE55F62043D986DED87DA5 /* AVAudioRouteProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 097FDDA4A2D220EED55752EF /* AVAudioRouteProvider.swift */; };
+		302C6157E821D06618BD8BE9 /* AlarmFlowUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DAA8AEAD1924F9300CF96F3A /* AlarmFlowUITests.swift */; };
+		33DD40D6678E9B7C899E85D4 /* TimersView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A8C11F85131814F340D188C /* TimersView.swift */; };
+		3E08D79C7237D823EC93AD15 /* RingSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75923D02177EE565C0DA4F72 /* RingSource.swift */; };
+		402E57736E6EF3A5830BF62D /* TimerStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA6057B085AE863CD6FA4D0B /* TimerStore.swift */; };
+		4836D7981299C2E32FF3F330 /* harp.caf in Resources */ = {isa = PBXBuildFile; fileRef = 5AE4E93BD70E3D3D9A9F670B /* harp.caf */; };
+		4CFAC7D69ABFBDAB6F6607E8 /* SilentKeepAlive.swift in Sources */ = {isa = PBXBuildFile; fileRef = 023B5A1C4A84712C4E94C259 /* SilentKeepAlive.swift */; };
+		54911163A2231920002C2362 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8120516A44F9A6623D611465 /* RootView.swift */; };
+		58B8E6C529ECEF93F55C2C97 /* RepeatSummary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DA4890E85A96AA4D33C3FFB /* RepeatSummary.swift */; };
+		5990A21EBFD065A7161A0B81 /* AlarmListModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8C2C3EF2D84F389F0F1BDAC /* AlarmListModel.swift */; };
+		5D0D76F73FBED274A2D18F59 /* AlarmListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9178D7C5D46B743C3D101D2 /* AlarmListView.swift */; };
+		5D68F69A5E3837B4DC234BAD /* RingController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79E79DC2BB08ADF59BC03A78 /* RingController.swift */; };
+		5E439E15B85D8B4F396AC4E2 /* AudioOutput.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B7B92C06F327B221AF4646A /* AudioOutput.swift */; };
+		5ED061FF3D2206EE28A1A745 /* AlarmEditorModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA605BFE900A3AF4284D9AA1 /* AlarmEditorModel.swift */; };
+		5F71790822716484DE850E49 /* StopwatchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D738E075745632936C240B41 /* StopwatchView.swift */; };
+		6688FA22255D24A91F95A303 /* AlarmStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5127ED3EE5F4F9347A3E87E /* AlarmStore.swift */; };
+		676AD99B0A4D62A643291E0C /* AlarmLiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89F9D85DAA30E8C535DFDB8E /* AlarmLiveActivity.swift */; };
+		67816C346469A8F98D1DFCF4 /* AlarmIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 516A5DD54F2B2353199FCA1B /* AlarmIntents.swift */; };
+		68D28D20A3140750A3111CF2 /* UITestingAdapters.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDF49CA9F3F845DF23538C3B /* UITestingAdapters.swift */; };
+		6D5EAD4977DE14CA083B3029 /* SystemVibrator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 387FB09A6E5F1C329215447F /* SystemVibrator.swift */; };
+		6EE243D260251B39C3CD9496 /* AlarmIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 516A5DD54F2B2353199FCA1B /* AlarmIntents.swift */; };
+		74433182D8BBD9DB9F2E20E4 /* AlarmSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = E243ADA9B50B9496D0BF1562 /* AlarmSettings.swift */; };
+		7604FEDD78CA1BFAA55F84EB /* ClockTabsUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D79465035FF68C0F516C40E /* ClockTabsUITests.swift */; };
+		843B3226D3BF8BE85AFA13C1 /* NavigationModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2088AFADE10224BE88484572 /* NavigationModel.swift */; };
+		8B77956D15C978F12C6286A7 /* AudioSessionController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB9AE7C59C8BAD6591A84F25 /* AudioSessionController.swift */; };
+		8C6717AFEB34A37FEE0827F1 /* RingOutcomePolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = C697F2E526BCBE1FAD53BC5D /* RingOutcomePolicy.swift */; };
+		99D81E8AA37A2F0A593655B4 /* CountdownTimer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04872CB90A71C072F19E3BBD /* CountdownTimer.swift */; };
+		A10DCD3162C1168D8E3EA133 /* SystemAlarmTransitions.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4116840A436DD2D1A0F4394 /* SystemAlarmTransitions.swift */; };
+		AA4BED3F97CC741DF2BE6D52 /* chimes.caf in Resources */ = {isa = PBXBuildFile; fileRef = BFD25267FDAAA1D4691617C3 /* chimes.caf */; };
+		BAC186C98611B1290D2A3ED3 /* TimersModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7AFE5C2D5393A2BE144F976 /* TimersModel.swift */; };
+		BB759749E3D7104C752ED345 /* AlarmCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 59CFEAE78B1824DD510E092A /* AlarmCore.framework */; };
+		BF36B328C3DE55B65EAC7764 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE0609768235701C2B617616 /* SettingsView.swift */; };
+		C07A64C9288413837A118C04 /* AlarmKitScheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32AA31DCC644A40AB983D88A /* AlarmKitScheduler.swift */; };
+		C08AA759AE1B29392467402C /* classic.caf in Resources */ = {isa = PBXBuildFile; fileRef = 582BAA372760FD9E9E3DB880 /* classic.caf */; };
+		C3BE37BA1D64E08F0B6D3869 /* AlarmEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CE021DC70678C1A9DD4EE00 /* AlarmEditorView.swift */; };
+		C4FDAFA5573AC39AE699DA97 /* NextOccurrence.swift in Sources */ = {isa = PBXBuildFile; fileRef = 913F471178FBD5733424B022 /* NextOccurrence.swift */; };
+		C53AFE1A451AABEBE0BC22D5 /* RingMachine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C3CF3977FDD32FA9E5EE039 /* RingMachine.swift */; };
+		C66A29E1C593577E29D81730 /* AlarmCore.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 59CFEAE78B1824DD510E092A /* AlarmCore.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		C95A5A51667D43E2ADAD2C82 /* beacon.caf in Resources */ = {isa = PBXBuildFile; fileRef = F6E31994EE863C069EBB4538 /* beacon.caf */; };
+		C986103626587CFBF1754225 /* HeadphoneAlarmApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E9A71C03505D91643D47B4B /* HeadphoneAlarmApp.swift */; };
+		D0258E245F748818F155F93D /* Ports.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4AE36DA64C9F30AB6FCDD2CD /* Ports.swift */; };
+		D3894A63C8E7D1AA01752350 /* RingingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57EF9E34196BC8F250704222 /* RingingView.swift */; };
+		DCA52D52910BB73C889FA81B /* sunrise.caf in Resources */ = {isa = PBXBuildFile; fileRef = 61A6F81AF2D714A5BCDDF740 /* sunrise.caf */; };
+		E23A7F3B44B23FB5D8AA6E52 /* HeadphoneAlarmWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = EC93EC23BA20895197C41B46 /* HeadphoneAlarmWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		E2A08AE11819AC07E0A28F99 /* silence.caf in Resources */ = {isa = PBXBuildFile; fileRef = 4C13523A3CBA4FDA1FA11733 /* silence.caf */; };
+		E579751313DA4609A70533CC /* HeadphoneAlarmMetadata.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CBD3FFD5A9BBA81E35EE831 /* HeadphoneAlarmMetadata.swift */; };
+		E95F4D8C4BD10236ED7939E6 /* HeadphoneTonePlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = AEF74C9642F8283192D50D0D /* HeadphoneTonePlayer.swift */; };
+		EFABAC0B17169BBA46D880F7 /* pulse.caf in Resources */ = {isa = PBXBuildFile; fileRef = C73E25B30B4884C6BCDD355F /* pulse.caf */; };
+		F63F18968C7AE1DE3CA81B2E /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C8E4553987A3B8D6B247F21A /* Assets.xcassets */; };
+		FCDF9BABE82C9B1244DE7CE4 /* Repositories.swift in Sources */ = {isa = PBXBuildFile; fileRef = B214D193FF3FA5E66DC30FBE /* Repositories.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		9F3AADF4E67DA0065EC966D7 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = E461010626F7BB2935802374 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 907C28C81D9F204E3A3AD009;
+			remoteInfo = HeadphoneAlarmWidget;
+		};
+		C51835EA98751CA3F40221E7 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = E461010626F7BB2935802374 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 8C72DBF653E406694DE07DC8;
+			remoteInfo = AlarmCore;
+		};
+		F376A1A8CC0D1A249EC4453C /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = E461010626F7BB2935802374 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 4817EF84D38FBB46D657C8E3;
+			remoteInfo = HeadphoneAlarm;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		CBCD785ADB28E342DCEF7F8F /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				C66A29E1C593577E29D81730 /* AlarmCore.framework in Embed Frameworks */,
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D01BBE001C790C94289C0D89 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				E23A7F3B44B23FB5D8AA6E52 /* HeadphoneAlarmWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		023B5A1C4A84712C4E94C259 /* SilentKeepAlive.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SilentKeepAlive.swift; sourceTree = "<group>"; };
+		04872CB90A71C072F19E3BBD /* CountdownTimer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CountdownTimer.swift; sourceTree = "<group>"; };
+		097FDDA4A2D220EED55752EF /* AVAudioRouteProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AVAudioRouteProvider.swift; sourceTree = "<group>"; };
+		0B7B92C06F327B221AF4646A /* AudioOutput.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioOutput.swift; sourceTree = "<group>"; };
+		0DA2E97FC2937AFEF852A118 /* SettingsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsStore.swift; sourceTree = "<group>"; };
+		1E69DF667B729970E54702C0 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		2088AFADE10224BE88484572 /* NavigationModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationModel.swift; sourceTree = "<group>"; };
+		2A8C11F85131814F340D188C /* TimersView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimersView.swift; sourceTree = "<group>"; };
+		2E9A71C03505D91643D47B4B /* HeadphoneAlarmApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeadphoneAlarmApp.swift; sourceTree = "<group>"; };
+		32AA31DCC644A40AB983D88A /* AlarmKitScheduler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlarmKitScheduler.swift; sourceTree = "<group>"; };
+		387FB09A6E5F1C329215447F /* SystemVibrator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemVibrator.swift; sourceTree = "<group>"; };
+		3CBD3FFD5A9BBA81E35EE831 /* HeadphoneAlarmMetadata.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeadphoneAlarmMetadata.swift; sourceTree = "<group>"; };
+		3CE021DC70678C1A9DD4EE00 /* AlarmEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlarmEditorView.swift; sourceTree = "<group>"; };
+		3DA4890E85A96AA4D33C3FFB /* RepeatSummary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RepeatSummary.swift; sourceTree = "<group>"; };
+		4AE36DA64C9F30AB6FCDD2CD /* Ports.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Ports.swift; sourceTree = "<group>"; };
+		4C13523A3CBA4FDA1FA11733 /* silence.caf */ = {isa = PBXFileReference; path = silence.caf; sourceTree = "<group>"; };
+		4C3CF3977FDD32FA9E5EE039 /* RingMachine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RingMachine.swift; sourceTree = "<group>"; };
+		5006FA21607EF442E63F6F8C /* DueAlarmWatcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DueAlarmWatcher.swift; sourceTree = "<group>"; };
+		516A5DD54F2B2353199FCA1B /* AlarmIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlarmIntents.swift; sourceTree = "<group>"; };
+		57EF9E34196BC8F250704222 /* RingingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RingingView.swift; sourceTree = "<group>"; };
+		582BAA372760FD9E9E3DB880 /* classic.caf */ = {isa = PBXFileReference; path = classic.caf; sourceTree = "<group>"; };
+		598CD94D33C96B0F1B8906AB /* RoundClockButtonStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoundClockButtonStyle.swift; sourceTree = "<group>"; };
+		59CFEAE78B1824DD510E092A /* AlarmCore.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = AlarmCore.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		5AE4E93BD70E3D3D9A9F670B /* harp.caf */ = {isa = PBXFileReference; path = harp.caf; sourceTree = "<group>"; };
+		61A6F81AF2D714A5BCDDF740 /* sunrise.caf */ = {isa = PBXFileReference; path = sunrise.caf; sourceTree = "<group>"; };
+		6200A7C3ACF38B9ED33E483F /* HeadphoneAlarm.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = HeadphoneAlarm.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		6ACD6C7F1F4FDB5B7A80CC65 /* CompositionRoot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompositionRoot.swift; sourceTree = "<group>"; };
+		75923D02177EE565C0DA4F72 /* RingSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RingSource.swift; sourceTree = "<group>"; };
+		79E79DC2BB08ADF59BC03A78 /* RingController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RingController.swift; sourceTree = "<group>"; };
+		8120516A44F9A6623D611465 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		89F9D85DAA30E8C535DFDB8E /* AlarmLiveActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlarmLiveActivity.swift; sourceTree = "<group>"; };
+		8C5A1D61B7A2E43CB417509E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		913F471178FBD5733424B022 /* NextOccurrence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NextOccurrence.swift; sourceTree = "<group>"; };
+		934788479C947AE67F626163 /* StopwatchModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StopwatchModel.swift; sourceTree = "<group>"; };
+		9D77FCEF9619CD38D8AC3EAF /* SettingsModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsModel.swift; sourceTree = "<group>"; };
+		9D79465035FF68C0F516C40E /* ClockTabsUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClockTabsUITests.swift; sourceTree = "<group>"; };
+		A4116840A436DD2D1A0F4394 /* SystemAlarmTransitions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemAlarmTransitions.swift; sourceTree = "<group>"; };
+		AB9AE7C59C8BAD6591A84F25 /* AudioSessionController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioSessionController.swift; sourceTree = "<group>"; };
+		AEF74C9642F8283192D50D0D /* HeadphoneTonePlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeadphoneTonePlayer.swift; sourceTree = "<group>"; };
+		B214D193FF3FA5E66DC30FBE /* Repositories.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Repositories.swift; sourceTree = "<group>"; };
+		B355085642FCBA1A2750EBA1 /* KeepAliveCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeepAliveCoordinator.swift; sourceTree = "<group>"; };
+		B9B129878F1BC2D1A595C560 /* HeadphoneAlarmUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = HeadphoneAlarmUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		BE85D3BC675EC07E5570E8D3 /* Stopwatch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Stopwatch.swift; sourceTree = "<group>"; };
+		BFD25267FDAAA1D4691617C3 /* chimes.caf */ = {isa = PBXFileReference; path = chimes.caf; sourceTree = "<group>"; };
+		C5127ED3EE5F4F9347A3E87E /* AlarmStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlarmStore.swift; sourceTree = "<group>"; };
+		C697F2E526BCBE1FAD53BC5D /* RingOutcomePolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RingOutcomePolicy.swift; sourceTree = "<group>"; };
+		C73E25B30B4884C6BCDD355F /* pulse.caf */ = {isa = PBXFileReference; path = pulse.caf; sourceTree = "<group>"; };
+		C7728CD11CF7627BC9B953B5 /* Alarm.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Alarm.swift; sourceTree = "<group>"; };
+		C8C2C3EF2D84F389F0F1BDAC /* AlarmListModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlarmListModel.swift; sourceTree = "<group>"; };
+		C8E4553987A3B8D6B247F21A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		CE0609768235701C2B617616 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		D738E075745632936C240B41 /* StopwatchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StopwatchView.swift; sourceTree = "<group>"; };
+		D7AFE5C2D5393A2BE144F976 /* TimersModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimersModel.swift; sourceTree = "<group>"; };
+		D9178D7C5D46B743C3D101D2 /* AlarmListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlarmListView.swift; sourceTree = "<group>"; };
+		DA6057B085AE863CD6FA4D0B /* TimerStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimerStore.swift; sourceTree = "<group>"; };
+		DA605BFE900A3AF4284D9AA1 /* AlarmEditorModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlarmEditorModel.swift; sourceTree = "<group>"; };
+		DAA8AEAD1924F9300CF96F3A /* AlarmFlowUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlarmFlowUITests.swift; sourceTree = "<group>"; };
+		DDF49CA9F3F845DF23538C3B /* UITestingAdapters.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UITestingAdapters.swift; sourceTree = "<group>"; };
+		E243ADA9B50B9496D0BF1562 /* AlarmSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlarmSettings.swift; sourceTree = "<group>"; };
+		EC93EC23BA20895197C41B46 /* HeadphoneAlarmWidget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = HeadphoneAlarmWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		F6E31994EE863C069EBB4538 /* beacon.caf */ = {isa = PBXFileReference; path = beacon.caf; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		976FD05939E219BB11901CBF /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BB759749E3D7104C752ED345 /* AlarmCore.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		04C4702E0A55F4319635CF9A /* HeadphoneAlarm */ = {
+			isa = PBXGroup;
+			children = (
+				8C5A1D61B7A2E43CB417509E /* Info.plist */,
+				F736CB8E2637ABDE694DE906 /* App */,
+				9181C82AAD6069A409C6CC45 /* Features */,
+				C75371276AED62D6D25E342A /* Infrastructure */,
+				1CC57DEDC06AFE4A501CCAE1 /* Resources */,
+			);
+			path = HeadphoneAlarm;
+			sourceTree = "<group>";
+		};
+		05A092C8DA2ACBBD05A42F5A /* Domain */ = {
+			isa = PBXGroup;
+			children = (
+				C7728CD11CF7627BC9B953B5 /* Alarm.swift */,
+				E243ADA9B50B9496D0BF1562 /* AlarmSettings.swift */,
+				0B7B92C06F327B221AF4646A /* AudioOutput.swift */,
+				04872CB90A71C072F19E3BBD /* CountdownTimer.swift */,
+				913F471178FBD5733424B022 /* NextOccurrence.swift */,
+				3DA4890E85A96AA4D33C3FFB /* RepeatSummary.swift */,
+				BE85D3BC675EC07E5570E8D3 /* Stopwatch.swift */,
+			);
+			path = Domain;
+			sourceTree = "<group>";
+		};
+		130A62248B5D17561249EA92 /* Tones */ = {
+			isa = PBXGroup;
+			children = (
+				F6E31994EE863C069EBB4538 /* beacon.caf */,
+				BFD25267FDAAA1D4691617C3 /* chimes.caf */,
+				582BAA372760FD9E9E3DB880 /* classic.caf */,
+				5AE4E93BD70E3D3D9A9F670B /* harp.caf */,
+				C73E25B30B4884C6BCDD355F /* pulse.caf */,
+				4C13523A3CBA4FDA1FA11733 /* silence.caf */,
+				61A6F81AF2D714A5BCDDF740 /* sunrise.caf */,
+			);
+			path = Tones;
+			sourceTree = "<group>";
+		};
+		1CC57DEDC06AFE4A501CCAE1 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				C8E4553987A3B8D6B247F21A /* Assets.xcassets */,
+				130A62248B5D17561249EA92 /* Tones */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		24844E0F5B83871AD1BD5CAB /* Persistence */ = {
+			isa = PBXGroup;
+			children = (
+				B214D193FF3FA5E66DC30FBE /* Repositories.swift */,
+			);
+			path = Persistence;
+			sourceTree = "<group>";
+		};
+		2718292DEFB6A50956E51506 /* Ringing */ = {
+			isa = PBXGroup;
+			children = (
+				4C3CF3977FDD32FA9E5EE039 /* RingMachine.swift */,
+				C697F2E526BCBE1FAD53BC5D /* RingOutcomePolicy.swift */,
+				75923D02177EE565C0DA4F72 /* RingSource.swift */,
+				A4116840A436DD2D1A0F4394 /* SystemAlarmTransitions.swift */,
+			);
+			path = Ringing;
+			sourceTree = "<group>";
+		};
+		2ABE9256239257110B577707 /* AlarmKit */ = {
+			isa = PBXGroup;
+			children = (
+				32AA31DCC644A40AB983D88A /* AlarmKitScheduler.swift */,
+			);
+			path = AlarmKit;
+			sourceTree = "<group>";
+		};
+		2DE7B2ED58BC8E616C7747E3 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				BA38779C6644C06E82F85F9A /* AlarmCore */,
+			);
+			path = Packages;
+			sourceTree = "<group>";
+		};
+		34D367597716C20540CBACAB /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				59CFEAE78B1824DD510E092A /* AlarmCore.framework */,
+				6200A7C3ACF38B9ED33E483F /* HeadphoneAlarm.app */,
+				B9B129878F1BC2D1A595C560 /* HeadphoneAlarmUITests.xctest */,
+				EC93EC23BA20895197C41B46 /* HeadphoneAlarmWidget.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		38337353384DC7415C20A162 /* AlarmEditor */ = {
+			isa = PBXGroup;
+			children = (
+				3CE021DC70678C1A9DD4EE00 /* AlarmEditorView.swift */,
+			);
+			path = AlarmEditor;
+			sourceTree = "<group>";
+		};
+		51D924422710441BF6966D15 /* HeadphoneAlarmWidget */ = {
+			isa = PBXGroup;
+			children = (
+				89F9D85DAA30E8C535DFDB8E /* AlarmLiveActivity.swift */,
+				1E69DF667B729970E54702C0 /* Info.plist */,
+			);
+			path = HeadphoneAlarmWidget;
+			sourceTree = "<group>";
+		};
+		54F3D8C38E4E24EA9F9D989A /* HeadphoneAlarmUITests */ = {
+			isa = PBXGroup;
+			children = (
+				DAA8AEAD1924F9300CF96F3A /* AlarmFlowUITests.swift */,
+				9D79465035FF68C0F516C40E /* ClockTabsUITests.swift */,
+			);
+			path = HeadphoneAlarmUITests;
+			sourceTree = "<group>";
+		};
+		6E3949081FAF73A25FCE170E /* Ports */ = {
+			isa = PBXGroup;
+			children = (
+				4AE36DA64C9F30AB6FCDD2CD /* Ports.swift */,
+			);
+			path = Ports;
+			sourceTree = "<group>";
+		};
+		6E3AB6F9700205408116B234 /* AlarmList */ = {
+			isa = PBXGroup;
+			children = (
+				D9178D7C5D46B743C3D101D2 /* AlarmListView.swift */,
+			);
+			path = AlarmList;
+			sourceTree = "<group>";
+		};
+		77C03D8A91E72DD37C788D75 /* Stopwatch */ = {
+			isa = PBXGroup;
+			children = (
+				D738E075745632936C240B41 /* StopwatchView.swift */,
+			);
+			path = Stopwatch;
+			sourceTree = "<group>";
+		};
+		77D91AF643EF14285B497009 = {
+			isa = PBXGroup;
+			children = (
+				04C4702E0A55F4319635CF9A /* HeadphoneAlarm */,
+				54F3D8C38E4E24EA9F9D989A /* HeadphoneAlarmUITests */,
+				51D924422710441BF6966D15 /* HeadphoneAlarmWidget */,
+				2DE7B2ED58BC8E616C7747E3 /* Packages */,
+				D31112B2FF96023925AAE020 /* Shared */,
+				34D367597716C20540CBACAB /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		8D0DEA168B40AA8EE4ADC0FA /* Timers */ = {
+			isa = PBXGroup;
+			children = (
+				2A8C11F85131814F340D188C /* TimersView.swift */,
+			);
+			path = Timers;
+			sourceTree = "<group>";
+		};
+		8DFCA07B3486474424D41D5C /* UITesting */ = {
+			isa = PBXGroup;
+			children = (
+				DDF49CA9F3F845DF23538C3B /* UITestingAdapters.swift */,
+			);
+			path = UITesting;
+			sourceTree = "<group>";
+		};
+		9181C82AAD6069A409C6CC45 /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				38337353384DC7415C20A162 /* AlarmEditor */,
+				6E3AB6F9700205408116B234 /* AlarmList */,
+				FC5EBB6A2E4D55E2214482C4 /* Ringing */,
+				CE6DA2697692007D2B6DDDED /* Settings */,
+				E780ECA865AD5AA0C71A6803 /* Shared */,
+				77C03D8A91E72DD37C788D75 /* Stopwatch */,
+				8D0DEA168B40AA8EE4ADC0FA /* Timers */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		A671334C4F04C3E31119081D /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				E972252F2689597E9A3357F3 /* AlarmCore */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		BA23FC689F877CFD787CD2A5 /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				DA605BFE900A3AF4284D9AA1 /* AlarmEditorModel.swift */,
+				C8C2C3EF2D84F389F0F1BDAC /* AlarmListModel.swift */,
+				C5127ED3EE5F4F9347A3E87E /* AlarmStore.swift */,
+				5006FA21607EF442E63F6F8C /* DueAlarmWatcher.swift */,
+				B355085642FCBA1A2750EBA1 /* KeepAliveCoordinator.swift */,
+				2088AFADE10224BE88484572 /* NavigationModel.swift */,
+				79E79DC2BB08ADF59BC03A78 /* RingController.swift */,
+				9D77FCEF9619CD38D8AC3EAF /* SettingsModel.swift */,
+				0DA2E97FC2937AFEF852A118 /* SettingsStore.swift */,
+				934788479C947AE67F626163 /* StopwatchModel.swift */,
+				D7AFE5C2D5393A2BE144F976 /* TimersModel.swift */,
+				DA6057B085AE863CD6FA4D0B /* TimerStore.swift */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		BA38779C6644C06E82F85F9A /* AlarmCore */ = {
+			isa = PBXGroup;
+			children = (
+				A671334C4F04C3E31119081D /* Sources */,
+			);
+			path = AlarmCore;
+			sourceTree = "<group>";
+		};
+		C75371276AED62D6D25E342A /* Infrastructure */ = {
+			isa = PBXGroup;
+			children = (
+				2ABE9256239257110B577707 /* AlarmKit */,
+				EF33B65A8B4052F4BEBE142C /* Audio */,
+				24844E0F5B83871AD1BD5CAB /* Persistence */,
+				8DFCA07B3486474424D41D5C /* UITesting */,
+			);
+			path = Infrastructure;
+			sourceTree = "<group>";
+		};
+		CE6DA2697692007D2B6DDDED /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				CE0609768235701C2B617616 /* SettingsView.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		D31112B2FF96023925AAE020 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				516A5DD54F2B2353199FCA1B /* AlarmIntents.swift */,
+				3CBD3FFD5A9BBA81E35EE831 /* HeadphoneAlarmMetadata.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		E780ECA865AD5AA0C71A6803 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				598CD94D33C96B0F1B8906AB /* RoundClockButtonStyle.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		E972252F2689597E9A3357F3 /* AlarmCore */ = {
+			isa = PBXGroup;
+			children = (
+				05A092C8DA2ACBBD05A42F5A /* Domain */,
+				BA23FC689F877CFD787CD2A5 /* Features */,
+				6E3949081FAF73A25FCE170E /* Ports */,
+				2718292DEFB6A50956E51506 /* Ringing */,
+			);
+			path = AlarmCore;
+			sourceTree = "<group>";
+		};
+		EF33B65A8B4052F4BEBE142C /* Audio */ = {
+			isa = PBXGroup;
+			children = (
+				AB9AE7C59C8BAD6591A84F25 /* AudioSessionController.swift */,
+				097FDDA4A2D220EED55752EF /* AVAudioRouteProvider.swift */,
+				AEF74C9642F8283192D50D0D /* HeadphoneTonePlayer.swift */,
+				023B5A1C4A84712C4E94C259 /* SilentKeepAlive.swift */,
+				387FB09A6E5F1C329215447F /* SystemVibrator.swift */,
+			);
+			path = Audio;
+			sourceTree = "<group>";
+		};
+		F736CB8E2637ABDE694DE906 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				6ACD6C7F1F4FDB5B7A80CC65 /* CompositionRoot.swift */,
+				2E9A71C03505D91643D47B4B /* HeadphoneAlarmApp.swift */,
+				8120516A44F9A6623D611465 /* RootView.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		FC5EBB6A2E4D55E2214482C4 /* Ringing */ = {
+			isa = PBXGroup;
+			children = (
+				57EF9E34196BC8F250704222 /* RingingView.swift */,
+			);
+			path = Ringing;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		4817EF84D38FBB46D657C8E3 /* HeadphoneAlarm */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E6AAF5B680FF3EF3DBB8555A /* Build configuration list for PBXNativeTarget "HeadphoneAlarm" */;
+			buildPhases = (
+				F8B44E016B25AA826B7C27E5 /* Sources */,
+				9558DF0DF6D35B24F9599E6E /* Resources */,
+				976FD05939E219BB11901CBF /* Frameworks */,
+				D01BBE001C790C94289C0D89 /* Embed Foundation Extensions */,
+				CBCD785ADB28E342DCEF7F8F /* Embed Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				2A4E676D2ACB5272BB9E7471 /* PBXTargetDependency */,
+				4C38C29CF5E844E73ED58F3B /* PBXTargetDependency */,
+			);
+			name = HeadphoneAlarm;
+			packageProductDependencies = (
+			);
+			productName = HeadphoneAlarm;
+			productReference = 6200A7C3ACF38B9ED33E483F /* HeadphoneAlarm.app */;
+			productType = "com.apple.product-type.application";
+		};
+		8C72DBF653E406694DE07DC8 /* AlarmCore */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0B11FC3AE7530238B4B70A7D /* Build configuration list for PBXNativeTarget "AlarmCore" */;
+			buildPhases = (
+				BBACE7B11244BFD60A5DB1C9 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = AlarmCore;
+			packageProductDependencies = (
+			);
+			productName = AlarmCore;
+			productReference = 59CFEAE78B1824DD510E092A /* AlarmCore.framework */;
+			productType = "com.apple.product-type.framework";
+		};
+		907C28C81D9F204E3A3AD009 /* HeadphoneAlarmWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 527B810342133CBCBADF89B3 /* Build configuration list for PBXNativeTarget "HeadphoneAlarmWidget" */;
+			buildPhases = (
+				4F295E391AE12FAB55A3A784 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = HeadphoneAlarmWidget;
+			packageProductDependencies = (
+			);
+			productName = HeadphoneAlarmWidget;
+			productReference = EC93EC23BA20895197C41B46 /* HeadphoneAlarmWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		94FD0D18B09391495C200B0C /* HeadphoneAlarmUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5177DA1B46AA65979646E167 /* Build configuration list for PBXNativeTarget "HeadphoneAlarmUITests" */;
+			buildPhases = (
+				242A34F47D01844B06E0C7E2 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				9045F002E0BF9B498E8C61C1 /* PBXTargetDependency */,
+			);
+			name = HeadphoneAlarmUITests;
+			packageProductDependencies = (
+			);
+			productName = HeadphoneAlarmUITests;
+			productReference = B9B129878F1BC2D1A595C560 /* HeadphoneAlarmUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		E461010626F7BB2935802374 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					4817EF84D38FBB46D657C8E3 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					8C72DBF653E406694DE07DC8 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					907C28C81D9F204E3A3AD009 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					94FD0D18B09391495C200B0C = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+						TestTargetID = 4817EF84D38FBB46D657C8E3;
+					};
+				};
+			};
+			buildConfigurationList = CD2021C1ABEEEFD1124FC2DF /* Build configuration list for PBXProject "HeadphoneAlarm" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 77D91AF643EF14285B497009;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 34D367597716C20540CBACAB /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				8C72DBF653E406694DE07DC8 /* AlarmCore */,
+				4817EF84D38FBB46D657C8E3 /* HeadphoneAlarm */,
+				907C28C81D9F204E3A3AD009 /* HeadphoneAlarmWidget */,
+				94FD0D18B09391495C200B0C /* HeadphoneAlarmUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		9558DF0DF6D35B24F9599E6E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F63F18968C7AE1DE3CA81B2E /* Assets.xcassets in Resources */,
+				C95A5A51667D43E2ADAD2C82 /* beacon.caf in Resources */,
+				AA4BED3F97CC741DF2BE6D52 /* chimes.caf in Resources */,
+				C08AA759AE1B29392467402C /* classic.caf in Resources */,
+				4836D7981299C2E32FF3F330 /* harp.caf in Resources */,
+				EFABAC0B17169BBA46D880F7 /* pulse.caf in Resources */,
+				E2A08AE11819AC07E0A28F99 /* silence.caf in Resources */,
+				DCA52D52910BB73C889FA81B /* sunrise.caf in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		242A34F47D01844B06E0C7E2 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				302C6157E821D06618BD8BE9 /* AlarmFlowUITests.swift in Sources */,
+				7604FEDD78CA1BFAA55F84EB /* ClockTabsUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4F295E391AE12FAB55A3A784 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				67816C346469A8F98D1DFCF4 /* AlarmIntents.swift in Sources */,
+				676AD99B0A4D62A643291E0C /* AlarmLiveActivity.swift in Sources */,
+				1FB2E8182A9AD662EAD3CA2E /* HeadphoneAlarmMetadata.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BBACE7B11244BFD60A5DB1C9 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2A92017AC14AB2202F3FB3D6 /* Alarm.swift in Sources */,
+				5ED061FF3D2206EE28A1A745 /* AlarmEditorModel.swift in Sources */,
+				5990A21EBFD065A7161A0B81 /* AlarmListModel.swift in Sources */,
+				74433182D8BBD9DB9F2E20E4 /* AlarmSettings.swift in Sources */,
+				6688FA22255D24A91F95A303 /* AlarmStore.swift in Sources */,
+				5E439E15B85D8B4F396AC4E2 /* AudioOutput.swift in Sources */,
+				99D81E8AA37A2F0A593655B4 /* CountdownTimer.swift in Sources */,
+				050C764F61536C2384130851 /* DueAlarmWatcher.swift in Sources */,
+				011694961FA837F370A28933 /* KeepAliveCoordinator.swift in Sources */,
+				843B3226D3BF8BE85AFA13C1 /* NavigationModel.swift in Sources */,
+				C4FDAFA5573AC39AE699DA97 /* NextOccurrence.swift in Sources */,
+				D0258E245F748818F155F93D /* Ports.swift in Sources */,
+				58B8E6C529ECEF93F55C2C97 /* RepeatSummary.swift in Sources */,
+				5D68F69A5E3837B4DC234BAD /* RingController.swift in Sources */,
+				C53AFE1A451AABEBE0BC22D5 /* RingMachine.swift in Sources */,
+				8C6717AFEB34A37FEE0827F1 /* RingOutcomePolicy.swift in Sources */,
+				3E08D79C7237D823EC93AD15 /* RingSource.swift in Sources */,
+				01AB5BEFDA6CC6D647C59756 /* SettingsModel.swift in Sources */,
+				20CC0453D66C6ADF8E9466DE /* SettingsStore.swift in Sources */,
+				18D037A0A1988059AE4D7CD8 /* Stopwatch.swift in Sources */,
+				051B7FF0C151D6DBE1644B9B /* StopwatchModel.swift in Sources */,
+				A10DCD3162C1168D8E3EA133 /* SystemAlarmTransitions.swift in Sources */,
+				402E57736E6EF3A5830BF62D /* TimerStore.swift in Sources */,
+				BAC186C98611B1290D2A3ED3 /* TimersModel.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F8B44E016B25AA826B7C27E5 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2FCE55F62043D986DED87DA5 /* AVAudioRouteProvider.swift in Sources */,
+				C3BE37BA1D64E08F0B6D3869 /* AlarmEditorView.swift in Sources */,
+				6EE243D260251B39C3CD9496 /* AlarmIntents.swift in Sources */,
+				C07A64C9288413837A118C04 /* AlarmKitScheduler.swift in Sources */,
+				5D0D76F73FBED274A2D18F59 /* AlarmListView.swift in Sources */,
+				8B77956D15C978F12C6286A7 /* AudioSessionController.swift in Sources */,
+				0C80B272CE2BFE1B7184A1A0 /* CompositionRoot.swift in Sources */,
+				C986103626587CFBF1754225 /* HeadphoneAlarmApp.swift in Sources */,
+				E579751313DA4609A70533CC /* HeadphoneAlarmMetadata.swift in Sources */,
+				E95F4D8C4BD10236ED7939E6 /* HeadphoneTonePlayer.swift in Sources */,
+				FCDF9BABE82C9B1244DE7CE4 /* Repositories.swift in Sources */,
+				D3894A63C8E7D1AA01752350 /* RingingView.swift in Sources */,
+				54911163A2231920002C2362 /* RootView.swift in Sources */,
+				04054980BEA3DF80D0929409 /* RoundClockButtonStyle.swift in Sources */,
+				BF36B328C3DE55B65EAC7764 /* SettingsView.swift in Sources */,
+				4CFAC7D69ABFBDAB6F6607E8 /* SilentKeepAlive.swift in Sources */,
+				5F71790822716484DE850E49 /* StopwatchView.swift in Sources */,
+				6D5EAD4977DE14CA083B3029 /* SystemVibrator.swift in Sources */,
+				33DD40D6678E9B7C899E85D4 /* TimersView.swift in Sources */,
+				68D28D20A3140750A3111CF2 /* UITestingAdapters.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		2A4E676D2ACB5272BB9E7471 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 8C72DBF653E406694DE07DC8 /* AlarmCore */;
+			targetProxy = C51835EA98751CA3F40221E7 /* PBXContainerItemProxy */;
+		};
+		4C38C29CF5E844E73ED58F3B /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 907C28C81D9F204E3A3AD009 /* HeadphoneAlarmWidget */;
+			targetProxy = 9F3AADF4E67DA0065EC966D7 /* PBXContainerItemProxy */;
+		};
+		9045F002E0BF9B498E8C61C1 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 4817EF84D38FBB46D657C8E3 /* HeadphoneAlarm */;
+			targetProxy = F376A1A8CC0D1A249EC4453C /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		063BD7ED28B535C7B261DD72 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.endrest.headphonealarm.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = HeadphoneAlarm;
+			};
+			name = Debug;
+		};
+		079D161E1D97D117A27FE133 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		3526EE11DF2AF1A0FAF3E4B2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		3E7D4B88D1611F56AAE6DC3F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				INFOPLIST_FILE = HeadphoneAlarmWidget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.endrest.headphonealarm.widget;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		8CA4B0ADB51CBC624AF95E47 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.endrest.headphonealarm.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = HeadphoneAlarm;
+			};
+			name = Release;
+		};
+		A7D218266D588E5B2DC3A85B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = HeadphoneAlarm/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.endrest.headphonealarm;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		B004D6DA633DD0B394D26AC0 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				INFOPLIST_FILE = HeadphoneAlarmWidget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.endrest.headphonealarm.widget;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		B50230BC8815617196C916FC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "";
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				GENERATE_INFOPLIST_FILE = YES;
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.endrest.headphonealarm.core;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+				VERSIONING_SYSTEM = "apple-generic";
+			};
+			name = Debug;
+		};
+		CFD1B13F396C8DFB86EE1692 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "";
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				GENERATE_INFOPLIST_FILE = YES;
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.endrest.headphonealarm.core;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+				VERSIONING_SYSTEM = "apple-generic";
+			};
+			name = Release;
+		};
+		DE4BD22F0E840016C11735FF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = HeadphoneAlarm/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.endrest.headphonealarm;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		0B11FC3AE7530238B4B70A7D /* Build configuration list for PBXNativeTarget "AlarmCore" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B50230BC8815617196C916FC /* Debug */,
+				CFD1B13F396C8DFB86EE1692 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		5177DA1B46AA65979646E167 /* Build configuration list for PBXNativeTarget "HeadphoneAlarmUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				063BD7ED28B535C7B261DD72 /* Debug */,
+				8CA4B0ADB51CBC624AF95E47 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		527B810342133CBCBADF89B3 /* Build configuration list for PBXNativeTarget "HeadphoneAlarmWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B004D6DA633DD0B394D26AC0 /* Debug */,
+				3E7D4B88D1611F56AAE6DC3F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		CD2021C1ABEEEFD1124FC2DF /* Build configuration list for PBXProject "HeadphoneAlarm" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				079D161E1D97D117A27FE133 /* Debug */,
+				3526EE11DF2AF1A0FAF3E4B2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E6AAF5B680FF3EF3DBB8555A /* Build configuration list for PBXNativeTarget "HeadphoneAlarm" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DE4BD22F0E840016C11735FF /* Debug */,
+				A7D218266D588E5B2DC3A85B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = E461010626F7BB2935802374 /* Project object */;
+}

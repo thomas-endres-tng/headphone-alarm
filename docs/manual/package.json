@@ -1,0 +1,14 @@
+{
+  "name": "headphone-alarm-manual",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "slidev slides.md --open",
+    "build": "slidev build slides.md",
+    "export": "slidev export slides.md"
+  },
+  "dependencies": {
+    "@slidev/cli": "^53.5.1",
+    "@slidev/theme-default": "latest"
+  }
+}
